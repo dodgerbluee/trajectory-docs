@@ -20,7 +20,7 @@ Trajectory is a self-hosted, privacy-first application for tracking children's h
 ### Installation
 
 ```bash
-npm install
+npm ci
 ```
 
 ### Local Development

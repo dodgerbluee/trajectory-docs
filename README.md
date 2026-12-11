@@ -54,7 +54,7 @@ This serves the production build locally for testing.
 The documentation is automatically deployed to GitHub Pages when changes are pushed to the `main` branch.
 
 **What happens automatically:**
-1. GitHub Actions workflow (`deploy-docs.yml`) triggers on push to `main` (when documentation files change)
+1. GitHub Actions workflow (`deploy.yml`) triggers on push to `main` (when documentation files change)
 2. Node.js environment is set up (v20)
 3. Dependencies are installed (`npm ci`)
 4. Site is built (`npm run build`)
@@ -62,7 +62,7 @@ The documentation is automatically deployed to GitHub Pages when changes are pus
 
 **Access the live site:** https://dodgerbluee.github.io/trajectory/
 
-**Workflow file:** `.github/workflows/deploy-docs.yml`
+**Workflow file:** `.github/workflows/deploy.yml`
 
 ### Manual Deployment (Local)
 

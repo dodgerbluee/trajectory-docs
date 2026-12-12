@@ -66,11 +66,10 @@ The documentation is automatically deployed to GitHub Pages when changes are pus
 
 ### Manual Deployment (Local)
 
-To manually trigger a deployment locally:
+To manually trigger a deployment locally, run the following commands from the repository root:
 
 ```bash
-cd documentation
-npm install
+npm ci
 npm run build
 npm run deploy
 ```

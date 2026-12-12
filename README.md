@@ -135,5 +135,5 @@ Build the site locally: `npm run build`
 
 ## License
 
-The documentation is part of the Trajectory project and follows the same [Polyform Noncommercial 1.0.0](../LICENSE) license.
+The documentation is part of the Trajectory project and follows the same [Polyform Noncommercial 1.0.0](https://github.com/dodgerbluee/trajectory/blob/main/LICENSE) license.
 

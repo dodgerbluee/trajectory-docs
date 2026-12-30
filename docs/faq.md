@@ -1,97 +1,61 @@
-# Frequently Asked Questions
+---
+title: FAQ
+---
 
-## General Questions
+# FAQ
 
-### What is Trajectory?
+### Is it free? Is it open source?
 
-Trajectory is a comprehensive family health tracking application designed to help you manage and monitor your family's health information in one secure place.
+It is source-available and free for noncommercial use, under the [PolyForm Noncommercial License](https://github.com/dodgerbluee/trajectory/blob/main/LICENSE). You can read the code, change it and run it at home. The licence doesn't allow commercial use, so it isn't open source by the usual definition.
 
-### Is Trajectory free to use?
+### Can I use it for adults?
 
-Yes, Trajectory is free and open-source software. You can self-host it on your own infrastructure.
+Yes. **Add yourself** makes a record linked to your account, without the percentile fields. An adult who doesn't have an account can be added like anyone else.
 
-### What data does Trajectory store?
+### Does it support kilograms, centimeters and Celsius?
 
-Trajectory stores all your family's health data locally on your server. You have complete control over your data.
+No. Everything is in pounds, inches and °F.
 
-## Getting Started
+### Can it work out percentiles for me?
 
-### How do I install Trajectory?
+No. Type in the ones from the doctor's printout and it charts them.
 
-Please refer to the [Quick Start Guide](./quick-start.md) for detailed installation instructions.
+### Will it remind me about appointments or vaccines?
 
-### What are the system requirements?
+No. It shows upcoming visits on the Home page, and you can add them to your calendar and get reminders there.
 
-- Docker and Docker Compose
-- At least 1GB of RAM
-- Modern web browser (Chrome, Firefox, Safari, Edge)
+### Can I import my existing records?
 
-### Can I use Trajectory on mobile devices?
+There is no import. You enter visits by hand, and can attach the original papers as images or PDFs.
 
-Yes! Trajectory is responsive and works on mobile browsers. There is currently no native mobile app.
+### Can I get my data out?
 
-## Usage
+Yes. **Settings**, **Your data**, **Export** makes a ZIP with JSON, a readable page and all your files. The database is plain PostgreSQL, so you can query it too.
 
-### How do I add a family member?
+### Can I share with a grandparent or the other parent?
 
-See the [Managing Children](./user-guide/managing-children.md) guide for step-by-step instructions.
+Yes. Send them an invite link and pick **Parent** or **Read only**. Access covers everyone in that family. See [Families and roles](./user-guide.md#families-and-roles).
 
-### Can I track multiple children?
+### Is there a phone app?
 
-Yes, Trajectory supports tracking unlimited family members.
+There is no app store version. Install it from the browser with **Add to Home Screen**. This needs HTTPS.
 
-### How do I backup my data?
+### What does it need to run?
 
-Refer to the [Operations Guide](./operations.md) for backup and restore procedures.
+Docker, on amd64 or arm64. It runs two small containers. Attachments take most of the space.
 
-### Can I export my data?
+### Can I use my own PostgreSQL server?
 
-Currently, data export is done through database backups. Future versions may include CSV/PDF export features.
+Yes. Set `DATABASE_URL` on the `trajectory` service in `docker-compose.yml`, and remove the `trajectory-db` service and the `depends_on` lines. It is tested with PostgreSQL 16.
 
-## Security & Privacy
+### Can I run it without Docker?
 
-### Is my data secure?
+It isn't a supported way to install, but the [development setup](./development.md) shows the parts.
 
-Yes. See our [Security Guide](./security.md) for details on security measures and best practices.
+### How do I delete a user?
 
-### Who can access my data?
+There is no button for it. Remove them from the family, and they lose access to its records.
 
-Only users you create on your instance can access the data. When self-hosted, you have complete control.
+### How can I help?
 
-### Is data encrypted?
-
-Passwords are hashed using bcrypt. We recommend using HTTPS/SSL for data in transit. Database encryption can be configured separately.
-
-## Technical Issues
-
-### The application won't start
-
-Check the [Troubleshooting Guide](./troubleshooting.md) for common startup issues.
-
-### I forgot my password
-
-Use the admin scripts in the backend to reset passwords. See [Operations Guide](./operations.md).
-
-### How do I update Trajectory?
-
-Pull the latest Docker images and restart your containers. See [Deployment Guide](./deployment.md).
-
-## Support
-
-### Where can I get help?
-
-- Review this FAQ
-- Check the [Troubleshooting Guide](./troubleshooting.md)
-- Open an issue on [GitHub](https://github.com/dodgerbluee/trajectory/issues)
-
-### How can I contribute?
-
-We welcome contributions! Please check the [Development Guide](./development.md) to get started.
-
-### I found a bug, what should I do?
-
-Please open an issue on our [GitHub repository](https://github.com/dodgerbluee/trajectory/issues) with:
-- Description of the bug
-- Steps to reproduce
-- Expected vs actual behavior
-- Your environment (browser, OS, Trajectory version)
+Report bugs, or send a pull request. [Contributing](https://github.com/dodgerbluee/trajectory/blob/main/CONTRIBUTING.md) explains how. You can also [buy the author a coffee](https://www.buymeacoffee.com/dodgerbluel).

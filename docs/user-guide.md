@@ -1,44 +1,101 @@
 ---
-sidebar_position: 1
-title: User Guide
-sidebar_label: Overview
+title: User guide
 ---
 
-# User Guide
+# User guide
 
-Welcome to the Trajectory User Guide! This guide will walk you through all the features of Trajectory and help you make the most of your family's health tracking.
+There are four main pages: **Home**, **Visits**, **Illness** and **Trends**. On a computer they are in the sidebar with each person below them. On a phone they are along the bottom, with **+** for a new visit.
 
-## What You'll Learn
+## Visits
 
-This guide covers everything you need to know to effectively use Trajectory:
+Press **Log a visit**, pick who it was for and what kind:
 
-- 🎯 **[First Time Setup](./user-guide/first-time-setup.md)** - Get started with your account and add your first child
-- 👶 **[Managing Children](./user-guide/managing-children.md)** - Add, edit, and organize profiles for your children
-- 🏥 **[Recording Visits](./user-guide/recording-visits.md)** - Track medical appointments, checkups, and sick visits
-- 📈 **[Tracking Growth](./user-guide/tracking-growth.md)** - Record measurements and view growth charts
-- 🤒 **[Managing Illnesses](./user-guide/managing-illnesses.md)** - Log symptoms, medications, and track recovery
-- 💉 **[Vaccinations & Medical Events](./user-guide/vaccinations-medical-events.md)** - Keep immunization records up to date
-- 📎 **[Documents & Attachments](./user-guide/documents-attachments.md)** - Upload and organize medical records
-- 👥 **[Family & User Management](./user-guide/family-user-management.md)** - Share access with family members
+| Kind | What it records |
+|---|---|
+| Wellness | Height, weight, BMI, head size, percentiles, blood pressure, heart rate |
+| Sick | Illness, symptoms, temperature, start and end dates |
+| Injury | What happened, where on the body, treatment |
+| Vision | Refraction for each eye, glasses or contacts ordered |
+| Dental | Procedure, cavities, X-rays, fluoride, sealants |
 
-## Quick Navigation
+You can add any of these sections to any visit, as well as **Vaccines** and **Prescriptions**. Every visit also takes a time, location, doctor, notes, tags and files.
 
-### New Users
-If you're just getting started, begin with the [First Time Setup](./user-guide/first-time-setup.md) guide to create your account and add your first child.
+A sick visit can add the illness to the illness list at the same time, so it counts towards sick days.
 
-### Daily Use
-Most common tasks:
-- Recording a doctor's visit → [Recording Visits](./user-guide/recording-visits.md)
-- Adding a new measurement → [Tracking Growth](./user-guide/tracking-growth.md)
-- Logging an illness → [Managing Illnesses](./user-guide/managing-illnesses.md)
-- Uploading a document → [Documents & Attachments](./user-guide/documents-attachments.md)
+### Appointments
 
-### Family Management
-Learn how to invite family members and manage shared access in the [Family & User Management](./user-guide/family-user-management.md) guide.
+Give a visit a future date and it becomes an appointment. It shows under **Coming up** on the Home page. After the date has passed, the Home page asks you to add how it went.
 
-## Getting Help
+Trajectory doesn't send reminders. To get them, put the visit in your calendar: open the visit's **More** menu and pick **Add to device calendar** (an `.ics` file) or **Add to Google Calendar**. **Export to calendar** on the Visits page makes one `.ics` file of everything upcoming. These are copies, so they don't change when you edit the visit.
 
-If you run into any issues:
-- Check the [Troubleshooting Guide](./troubleshooting.md)
-- Review the [FAQ](./faq.md)
-- Open an issue on [GitHub](https://github.com/dodgerbluee/trajectory/issues)
+### Notes view and history
+
+Switch the Visits page from **List** to **Notes** to read only what was written down. At the bottom of a visit, **Change history** lists who changed what and when. Press an entry to see before and after.
+
+## Growth and trends
+
+Charts are drawn from the measurements in visits, plus birth weight and length. To record a weight you took at home, log a wellness visit with only that filled in. The **Measure** shortcut on a phone opens that form.
+
+- **Trends** compares everyone at the same age, or shows one person with siblings in gray.
+- Each person's **Growth** tab has the same charts and a table of the numbers.
+- Press a chart to make it bigger.
+
+Percentiles are the ones you typed in. Trajectory doesn't work them out from WHO or CDC tables. The shaded band on a percentile chart is the 25th to 75th percentile.
+
+## Illnesses
+
+Press **Log an illness** on the Illness page. You can pick more than one illness, and set the dates, highest temperature, symptoms and a severity from 1 to 10. Link it to a sick visit if there was one.
+
+Leave **Ended** empty while someone is sick. They show as sick across the app until you press **Mark as recovered**.
+
+The calendar shows each sick day of the year. With one person picked, the shade is how severe it was.
+
+## Vaccines
+
+Tick vaccines on a visit when they are given. The person's **Vaccines** tab lists each vaccine with every date it was given. You can upload scans of vaccine records on the same tab.
+
+Trajectory doesn't know the vaccine schedule and doesn't tell you what is due.
+
+## Files
+
+Add JPEG, PNG, GIF, WebP or PDF files, up to 10 MB each, to a visit or as a vaccine record. A person's **Documents** tab shows all of theirs in one place.
+
+## Search
+
+Search is in the header. It looks through people, visits and illnesses, including notes, doctors, locations, tags, vaccines and medicines. It doesn't read inside files.
+
+## Families and roles
+
+Each person belongs to one family. You can create more than one family, and you can be a member of several.
+
+| Role | See records | Add and edit records | Invite and remove members | Rename or delete the family |
+|---|---|---|---|---|
+| Owner | Yes | Yes | Yes | Yes |
+| Parent | Yes | Yes | Yes | No |
+| Read only | Yes | No | No | No |
+
+Access is for the whole family. You can't hide one person from a member. If you need that, put them in a separate family. **Move to** in a person's menu moves them and their records.
+
+An adult's own record is linked to their account. Other owners and parents can add visits and illnesses to it, but only that adult can change the name, birthday and photo or delete it.
+
+A family has to be empty before you can delete it.
+
+## Export
+
+**Settings**, **Your data**, **Export** downloads a ZIP with `data.json`, a readable `export.html`, and all attachments and photos. It covers the families where you are an owner or parent. Read-only members can't export.
+
+There is no import, so this isn't a backup you can restore from. See [Backup, restore and upgrade](./operations.md) for that.
+
+## Offline
+
+Trajectory keeps recently loaded records in your browser, so you can still read them without a connection. You can't save changes while offline. This needs HTTPS.
+
+## Administrators
+
+The first user is an administrator and can make others administrators. The **Admin** page has:
+
+- **Users.** Who has an account and when they last signed in. Set a new password for someone who is locked out here, since there is no "forgot password" email.
+- **Sign-in.** [Single sign-on](./sso.md) providers, and whether anyone can register or only people with an invite.
+- **Logs.** Recent server messages, with a switch for debug detail.
+
+Being an administrator doesn't let you see other families' records in the app. It does let you reset anyone's password, so give it only to people you trust.

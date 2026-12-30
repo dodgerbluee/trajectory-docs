@@ -1,77 +1,47 @@
 ---
-sidebar_position: 1
-title: Getting Started
-sidebar_label: Getting Started
+title: What Trajectory is
+sidebar_label: Introduction
 slug: /
 ---
 
-# What is Trajectory?
+# Trajectory
 
-Trajectory is designed for parents and caregivers who self-host their applications. It provides a comprehensive solution for:
+Trajectory is a web app for keeping your family's medical records on your own server. You log doctor visits, illnesses, measurements, vaccines and files for each person, and it shows you growth charts, sick days and what is coming up.
 
-- 📈 **Growth Tracking** - Monitor height, weight, head circumference, and other measurements
-- 🏥 **Medical Visits** - Record wellness checkups, sick visits, injuries, and vision appointments
-- 💉 **Vaccinations** - Keep track of immunizations and schedules
-- 🤒 **Illness Tracking** - Log symptoms, medications, and recovery timelines
-- 📎 **Document Storage** - Attach medical records, test results, and images
-- 👶 **Multiple Children** - Manage health data for your entire family
+It runs as two containers, the app and a PostgreSQL database. There is no hosted version, no telemetry and no account with anyone else.
 
-## Why Trajectory?
+![The Trajectory home page](https://raw.githubusercontent.com/dodgerbluee/trajectory/main/docs/images/home.png)
 
-<div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '2rem', margin: '2rem 0'}}>
+## What it does
 
-<div style={{padding: '1.5rem', borderRadius: '8px', border: '1px solid var(--ifm-color-emphasis-300)'}}>
+- **Visits.** Wellness, sick, injury, vision and dental, each with its own fields. Notes, tags, prescriptions, vaccines and attachments on any of them. A visit with a future date is an appointment.
+- **Growth.** Height, weight, BMI and head size charts, with siblings drawn at the same age.
+- **Illnesses.** What someone had, for how long and how bad it was, with a calendar of sick days for each year.
+- **Vaccines.** Every dose and the date it was given, plus scans of vaccine records.
+- **Files.** JPEG, PNG, GIF, WebP and PDF, up to 10 MB each.
+- **People.** Children and adults. Several users can share a family, and each one can edit or only read.
+- **Finding and exporting.** Search across everything, a ZIP export of all records and files, and calendar files for upcoming visits.
+- **Sign-in.** Username and password, or [single sign-on](./sso.md) with any OpenID Connect provider.
+- **Phones.** Works in a mobile browser, installs to the home screen, and shows records you have already opened when you are offline.
 
-### Privacy First
+## What it doesn't do
 
-Your data stays with you. All data is stored in your own database and file storage. No phone home, no telemetry, no third parties.
+- Measurements are in US units only: pounds, inches and °F.
+- It doesn't calculate percentiles. You type in the ones from the doctor's printout.
+- It has no vaccine schedule, no reminders, and it never sends email.
+- It doesn't encrypt what it stores. Use an encrypted disk if you need that. See [Security](./security.md).
+- It doesn't connect to hospital or insurance systems.
+- There is no built-in two-factor sign-in. Your single sign-on provider can add it.
 
-</div>
+Trajectory keeps records. It doesn't give medical advice.
 
-<div style={{padding: '1.5rem', borderRadius: '8px', border: '1px solid var(--ifm-color-emphasis-300)'}}>
+## Where to start
 
-### Self-Hosted
+1. [Install it](./quick-start.md)
+2. [Set up the first account](./user-guide/first-time-setup.md)
+3. [Put it behind HTTPS](./reverse-proxy.md)
+4. [Set up backups](./operations.md)
 
-You install and run Trajectory on your own infrastructure. Complete control over your data, backups, and access. Built for homelab enthusiasts.
+## Licence
 
-</div>
-
-<div style={{padding: '1.5rem', borderRadius: '8px', border: '1px solid var(--ifm-color-emphasis-300)'}}>
-
-### Comprehensive Tracking
-
-Track growth, medical visits, illnesses, vaccinations, and documents for your entire family. Visualize trends and keep everything organized.
-
-</div>
-
-</div>
-
-## Privacy First
-
-Trajectory is built with privacy as a core principle:
-
-- ✅ **Your data stays with you** - All data is stored in your own database and file storage
-- ✅ **No phone home** - No analytics, telemetry, or usage tracking
-- ✅ **Data ownership** - You control the data, backups, and access
-- ✅ **No third parties** - No external calls except what you configure
-
-## Next Steps
-
-Ready to get started?
-
-- 🚀 Follow the [Quick Start](./quick-start.md) guide to install Trajectory in minutes
-- 📖 Read the [Operations Guide](./operations.md) for production backups and updates
-- 🔐 Review the [Security](./security.md) guide for best practices
-- 🛠️ Check out the [Development](./development.md) guide if you want to contribute
-- 📊 Learn about [Architecture](./architecture.md) in detail
-
-## Getting Help
-
-- Check the [Troubleshooting](./troubleshooting.md) guide for common issues
-- Review existing [GitHub Issues](https://github.com/dodgerbluee/trajectory/issues)
-- Open a new issue if you encounter a bug
-
-## License
-
-Trajectory is licensed under the [Polyform Noncommercial 1.0.0](https://github.com/dodgerbluee/trajectory/blob/main/LICENSE) license. Free for noncommercial use.
-
+Trajectory is source-available and free for noncommercial use under the [PolyForm Noncommercial License 1.0.0](https://github.com/dodgerbluee/trajectory/blob/main/LICENSE). Running it at home for your family is fine. Selling it, or using it in a business, is not covered.

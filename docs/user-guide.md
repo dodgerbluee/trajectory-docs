@@ -40,7 +40,19 @@ Charts are drawn from the measurements in visits, plus birth weight and length. 
 - Each person's **Growth** tab has the same charts and a table of the numbers.
 - Press a chart to make it bigger.
 
-Percentiles are the ones you typed in. Trajectory doesn't work them out from WHO or CDC tables. The shaded band on a percentile chart is the 25th to 75th percentile.
+### Percentiles
+
+Trajectory calculates percentiles from a child's age, sex and measurements. It uses the [WHO charts](https://www.cdc.gov/growthcharts/who-data-files.htm) under age 2 and the [CDC charts](https://www.cdc.gov/growthcharts/cdc-data-files.htm) from 2 to 20, as the CDC recommends. The shaded band on a percentile chart is the 25th to 75th percentile.
+
+- When you fill in a visit, the calculated number shows in gray, marked "auto". Leave the field empty to use it.
+- If you type in the doctor's number, Trajectory shows that one instead.
+- BMI is worked out from height and weight from age 2. BMI percentiles start at 2, and head size percentiles stop there.
+- Percentiles go by birthday, even for a child born early. The doctor may adjust for that, so type in their number.
+- A percentile can jump around the second birthday, because the charts change.
+
+### Units
+
+Pick **lb, in, °F** or **kg, cm, °C** under **Settings**, **Appearance**. It only changes what you see and type, so each person in a family can pick their own. Until you pick, Trajectory goes by your browser's language and region.
 
 ## Illnesses
 
@@ -82,7 +94,7 @@ A family has to be empty before you can delete it.
 
 ## Export
 
-**Settings**, **Your data**, **Export** downloads a ZIP with `data.json`, a readable `export.html`, and all attachments and photos. It covers the families where you are an owner or parent. Read-only members can't export.
+**Settings**, **Your data**, **Export** downloads a ZIP with `data.json`, a readable `export.html`, and all attachments and photos. It covers the families where you are an owner or parent. Read-only members can't export. Measurements in `data.json` and `export.html` are always in pounds, inches and °F.
 
 There is no import, so this isn't a backup you can restore from. See [Backup, restore and upgrade](./operations.md) for that.
 

@@ -26,8 +26,7 @@ It runs as two containers, the app and a PostgreSQL database. There is no hosted
 
 ## What it doesn't do
 
-- Measurements are in US units only: pounds, inches and °F.
-- It doesn't calculate percentiles. You type in the ones from the doctor's printout.
+- Percentiles don't adjust for premature birth. You can type in the doctor's number instead.
 - It has no vaccine schedule, no reminders, and it never sends email.
 - It doesn't encrypt what it stores. Use an encrypted disk if you need that. See [Security](./security.md).
 - It doesn't connect to hospital or insurance systems.

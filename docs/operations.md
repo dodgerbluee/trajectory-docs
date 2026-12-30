@@ -83,9 +83,8 @@ The app updates the database when it starts.
 
 | `TRAJECTORY_VERSION` | You get |
 |---|---|
-| `1.8.0` | Exactly that release |
-| `1.8` | The newest fix for 1.8 |
-| `1` | The newest 1.x release |
+| `0.2.0` | Exactly that release |
+| `0.2` | The newest fix for 0.2 |
 | `latest` | The newest release that has been tested on a fresh install. It can be a little behind. |
 
 Pinning a version means an upgrade happens only when you decide.

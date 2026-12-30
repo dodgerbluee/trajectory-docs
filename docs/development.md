@@ -1,19 +1,39 @@
 ---
-sidebar_position: 1
-title: Development Overview
-sidebar_label: Overview
+title: Development
 ---
 
 # Development
 
-This section is split into focused pages for faster navigation.
+You need Docker, Git and Node.js. CI uses Node.js 26.
 
-## Start Here
+```bash
+git clone https://github.com/dodgerbluee/trajectory.git
+cd trajectory
+cp .env.example .env
+npm run install:all
+npm run db:start --prefix backend
+npm run dev
+```
 
-- **Setup**: Prereqs, cloning, and repo layout.
-- **Backend**: API setup, scripts, routes, and testing.
-- **Frontend**: UI setup, scripts, and integration notes.
-- **Database**: Connection details, seed data, and migrations.
-- **Workflow**: Full-stack runs, linting, contributing, debugging, and common tasks.
+Open `http://localhost:5017`. Vite serves the UI there and passes `/api` to the API on port 5018. The database is on `127.0.0.1:5432`. Both sides reload when you save.
 
-Use the Dev sidebar to jump to any topic.
+The setup code for the first account is printed in the same terminal. To try it with a made-up family instead, run this before you create an account:
+
+```bash
+npm run db:seed --prefix backend
+```
+
+It prints the username and password.
+
+[CONTRIBUTING.md](https://github.com/dodgerbluee/trajectory/blob/main/CONTRIBUTING.md) covers tests, commit messages and pull requests.
+
+## This site
+
+The documentation is in [trajectory-docs](https://github.com/dodgerbluee/trajectory-docs).
+
+```bash
+git clone https://github.com/dodgerbluee/trajectory-docs.git
+cd trajectory-docs
+npm ci
+npm start
+```

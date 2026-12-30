@@ -41,6 +41,6 @@ If you use [single sign-on](../sso.md), its own **Create accounts** switch decid
 
 ## Then
 
-- Set the theme, date format and accent color under **Settings**, **Appearance**.
+- Set the theme, date format, units and accent color under **Settings**, **Appearance**.
 - On a phone, use your browser's **Add to Home Screen** or **Install**. This needs HTTPS.
 - Read the [user guide](../user-guide.md).

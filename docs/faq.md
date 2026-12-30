@@ -14,11 +14,11 @@ Yes. **Add yourself** makes a record linked to your account, without the percent
 
 ### Does it support kilograms, centimeters and Celsius?
 
-No. Everything is in pounds, inches and °F.
+Yes. Pick **kg, cm, °C** under **Settings**, **Appearance**. Each person picks their own, so two people can see the same record in different units.
 
 ### Can it work out percentiles for me?
 
-No. Type in the ones from the doctor's printout and it charts them.
+Yes, from the WHO charts under age 2 and the CDC charts from 2 to 20. If you type in the doctor's number, it uses that one. See [Percentiles](./user-guide.md#percentiles).
 
 ### Will it remind me about appointments or vaccines?
 

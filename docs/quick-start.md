@@ -64,7 +64,7 @@ All of these go in `.env`. Run `docker compose up -d` after a change.
 | `DB_PASSWORD` | none | Database password. Required. |
 | `JWT_SECRET` | none | Signs access tokens. Required. |
 | `JWT_REFRESH_SECRET` | none | Signs refresh tokens. Required. |
-| `TRAJECTORY_VERSION` | `latest` | Image tag to run, such as `1.8.0`, `1.8` or `1`. No `v` in front. |
+| `TRAJECTORY_VERSION` | `latest` | Image tag to run, such as `0.2.0` or `0.2`. No `v` in front. |
 | `APP_PORT` | `3007` | Port on your server. |
 | `TZ` | `UTC` | Your time zone, such as `America/Chicago`. It decides which day is today. |
 | `TRUST_PROXY` | not set | Set to `1` behind one reverse proxy. See [Reverse proxy](./reverse-proxy.md). |

@@ -1,168 +1,133 @@
 ---
-sidebar_position: 2
-title: Operations
-sidebar_label: Operations
+title: Backup, restore and upgrade
 ---
 
-# Operations
+# Backup, restore and upgrade
 
-This guide covers the essentials for running Trajectory in production: backups, updates, rollback, and monitoring.
+Run these commands in the folder that has your `docker-compose.yml`.
 
-## Backups
+## Back up
 
-### What to Back Up
-
-Trajectory stores data in two places:
-
-1. **PostgreSQL Database** - All structured data (people, visits, measurements, etc.)
-2. **File Volumes** - Uploaded attachments and avatars
-
-### Database Backup
-
-**Manual backup:**
+You need three things: the database, the files, and your `.env`.
 
 ```bash
-docker-compose -f docker-compose.prod.yml exec database \
-  pg_dump -U trajectory_user trajectory > backup_$(date +%Y%m%d_%H%M%S).sql
+docker compose exec -T trajectory-db pg_dump -U trajectory_user -Fc trajectory > trajectory.dump
+tar czf trajectory-files.tar.gz data/uploads data/avatars
+cp .env trajectory.env
 ```
 
-**Automated backup script:**
+Copy all three to another machine. They hold medical records and your secrets, so encrypt them if they leave your network. [restic](https://restic.net) and [BorgBackup](https://www.borgbackup.org) both do that.
 
-Create `backup.sh`:
+Don't copy `data/db` while the database is running. The copy may not start.
+
+If `tar` says permission denied, run it with `sudo`. The container owns those folders.
+
+### Every night
+
+Save this as `backup.sh` next to `docker-compose.yml`, and run `chmod +x backup.sh`:
+
+```bash title="backup.sh"
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+umask 077
+mkdir -p backups
+day=$(date +%F)
+docker compose exec -T trajectory-db pg_dump -U trajectory_user -Fc trajectory > "backups/$day.dump"
+tar czf "backups/$day-files.tar.gz" data/uploads data/avatars
+find backups -type f -mtime +30 -delete
+```
+
+Then add a line to root's crontab with `sudo crontab -e`, using your own path:
+
+```text
+0 3 * * * /opt/trajectory/backup.sh
+```
+
+This keeps 30 days in `backups/`. You still have to copy that folder somewhere else. Try a restore once, so you know it works.
+
+## Restore
+
+On a new server, [install](./quick-start.md) first with your saved `.env`, then put the backup files in the same folder.
+
+This replaces everything in Trajectory with what is in the backup:
 
 ```bash
-#!/bin/bash
-BACKUP_DIR="/path/to/backups"
-TIMESTAMP=$(date +%Y%m%d_%H%M%S)
-
-# Create backup directory
-mkdir -p "$BACKUP_DIR"
-
-# Backup database
-docker-compose -f docker-compose.prod.yml exec -T database \
-  pg_dump -U trajectory_user trajectory > "$BACKUP_DIR/db_$TIMESTAMP.sql"
-
-# Keep only last 30 days
-find "$BACKUP_DIR" -name "db_*.sql" -mtime +30 -delete
-
-echo "Backup completed: $BACKUP_DIR/db_$TIMESTAMP.sql"
+docker compose stop trajectory
+docker compose up -d --wait trajectory-db
+docker compose exec -T trajectory-db dropdb -U trajectory_user --if-exists --force trajectory
+docker compose exec -T trajectory-db createdb -U trajectory_user trajectory
+docker compose exec -T trajectory-db pg_restore -U trajectory_user -d trajectory --clean --if-exists < trajectory.dump
+sudo tar xzf trajectory-files.tar.gz
+docker compose up -d
 ```
 
-### Volume Backup
+`tar` puts files back but doesn't remove ones added since. They do no harm.
 
-Back up Docker volumes for file uploads:
+## Upgrade
 
-```bash
-# Stop the application (optional, for consistency)
-docker-compose -f docker-compose.prod.yml stop
+1. Read the [release notes](https://github.com/dodgerbluee/trajectory/releases).
+2. [Back up](#back-up).
+3. If you pinned a version, change `TRAJECTORY_VERSION` in `.env`.
+4. Pull and restart:
 
-# Backup volumes
-docker run --rm \
-  -v trajectory_uploads:/data \
-  -v $(pwd):/backup \
-  alpine tar czf /backup/uploads_$(date +%Y%m%d_%H%M%S).tar.gz -C /data .
+   ```bash
+   docker compose pull
+   docker compose up -d
+   docker compose logs trajectory
+   ```
 
-docker run --rm \
-  -v trajectory_avatars:/data \
-  -v $(pwd):/backup \
-  alpine tar czf /backup/avatars_$(date +%Y%m%d_%H%M%S).tar.gz -C /data .
+The app updates the database when it starts.
 
-# Restart the application
-docker-compose -f docker-compose.prod.yml start
-```
+### Which version to run
 
-## Updates
+| `TRAJECTORY_VERSION` | You get |
+|---|---|
+| `1.8.0` | Exactly that release |
+| `1.8` | The newest fix for 1.8 |
+| `1` | The newest 1.x release |
+| `latest` | The newest release that has been tested on a fresh install. It can be a little behind. |
 
-### Update Process
+Pinning a version means an upgrade happens only when you decide.
 
-1. **Back up your data** (database and volumes)
-2. **Pull the latest image:**
+### Go back to an older version
 
-```bash
-docker-compose -f docker-compose.prod.yml pull
-```
+Database changes only go forward, so an older version may not work with a newer database. To go back:
 
-3. **Restart containers:**
+1. Set `TRAJECTORY_VERSION` to the version you had.
+2. Follow [Restore](#restore) with the backup from before the upgrade.
 
-```bash
-docker-compose -f docker-compose.prod.yml up -d
-```
+Anything you entered after that backup is lost.
 
-4. **Verify the update:**
+## If you installed with `docker-compose.prod.yml`
 
-```bash
-docker-compose -f docker-compose.prod.yml logs -f
-```
+The first compose file was called `docker-compose.prod.yml` and kept its data in `/docker/trajectory`. The new one uses `./data`. If you take the new file as it is, Trajectory starts with an empty database. Your old data is still there, but the app isn't looking at it.
 
-### Version-Specific Updates
+To upgrade:
 
-Always check the [VERSIONING.md](https://github.com/dodgerbluee/trajectory/blob/main/docs/VERSIONING.md) file for:
-- Breaking changes
-- Required migrations
-- New environment variables
-- Deprecation notices
+1. Back up. Use `/docker/trajectory/uploads_data` and `/docker/trajectory/avatars_data` in the `tar` command.
+2. Stop the old containers. This doesn't delete your data:
 
-## Rollback
+   ```bash
+   docker compose -f docker-compose.prod.yml down
+   ```
 
-If an update causes issues:
+3. Get the [new `docker-compose.yml`](https://github.com/dodgerbluee/trajectory/blob/main/deploy/docker-compose.yml), and put your old volume lines back:
 
-1. **Stop the containers:**
+   ```yaml
+   services:
+     trajectory:
+       volumes:
+         - /docker/trajectory/uploads_data:/app/uploads
+         - /docker/trajectory/avatars_data:/app/avatars
+     trajectory-db:
+       volumes:
+         - /docker/trajectory/data:/var/lib/postgresql/data
+   ```
 
-```bash
-docker-compose -f docker-compose.prod.yml down
-```
+4. Keep your `.env`. Don't change `DB_PASSWORD`.
+5. Check `JWT_SECRET` and `JWT_REFRESH_SECRET`. The app now refuses to start if they are shorter than 32 characters, the same as each other, or still example text. New ones sign everyone out, and nothing else.
+6. If `.env` sets `APP_PORT`, it is now the port on your server. Remove the line to keep 3007.
+7. Run `docker compose up -d`.
 
-2. **Update `.env` to use the previous version:**
-
-```bash
-IMAGE=ghcr.io/dodgerbluee/trajectory:v0.1.3
-```
-
-3. **Restore from backup if needed:**
-
-```bash
-# Restore database
-cat backup_20260204_020000.sql | docker-compose -f docker-compose.prod.yml exec -T database \
-  psql -U trajectory_user trajectory
-```
-
-4. **Restart with the previous version:**
-
-```bash
-docker-compose -f docker-compose.prod.yml up -d
-```
-
-## Monitoring
-
-### View Logs
-
-```bash
-# All services
-docker-compose -f docker-compose.prod.yml logs -f
-
-# Specific service
-docker-compose -f docker-compose.prod.yml logs -f backend
-
-# Last 100 lines
-docker-compose -f docker-compose.prod.yml logs --tail=100
-```
-
-### Resource Usage
-
-```bash
-# Container stats
-docker stats
-
-# Disk usage
-docker system df
-```
-
-## Best Practices
-
-1. **Regular backups** - Automate daily database and volume backups
-2. **HTTPS only** - Always use HTTPS in production
-3. **Strong secrets** - Use long, random secrets for JWT and database
-4. **Monitor logs** - Regularly check logs for errors or suspicious activity
-5. **Test updates** - Test updates in a staging environment when possible
-6. **Document changes** - Keep notes on configuration changes
-7. **Security updates** - Subscribe to repository updates for security patches
+Registration is now closed once there is a user. Send [invite links](./user-guide/first-time-setup.md#let-others-in), or open it under **Admin**, **Sign-in**.

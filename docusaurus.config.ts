@@ -2,7 +2,7 @@ import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
-const editUrl = 'https://github.com/dodgerbluee/trajectory-docs/edit/main/';
+const editUrl = 'https://github.com/trajectoryapp/trajectory-docs/edit/main/';
 
 const config: Config = {
   title: 'Trajectory',
@@ -13,9 +13,9 @@ const config: Config = {
     v4: true,
   },
 
-  url: 'https://dodgerbluee.github.io',
+  url: 'https://trajectoryapp.github.io',
   baseUrl: '/trajectory-docs/',
-  organizationName: 'dodgerbluee',
+  organizationName: 'trajectoryapp',
   projectName: 'trajectory-docs',
   trailingSlash: false,
 
@@ -70,7 +70,7 @@ const config: Config = {
         {type: 'docSidebar', sidebarId: 'docs', position: 'left', label: 'Docs'},
         {type: 'search', position: 'right'},
         {
-          href: 'https://github.com/dodgerbluee/trajectory',
+          href: 'https://github.com/trajectoryapp/trajectory',
           label: 'GitHub',
           position: 'right',
         },
@@ -79,9 +79,9 @@ const config: Config = {
     footer: {
       links: [
         {label: 'Install', to: '/quick-start'},
-        {label: 'Releases', href: 'https://github.com/dodgerbluee/trajectory/releases'},
-        {label: 'Issues', href: 'https://github.com/dodgerbluee/trajectory/issues'},
-        {label: 'Licence', href: 'https://github.com/dodgerbluee/trajectory/blob/main/LICENSE'},
+        {label: 'Releases', href: 'https://github.com/trajectoryapp/trajectory/releases'},
+        {label: 'Issues', href: 'https://github.com/trajectoryapp/trajectory/issues'},
+        {label: 'Licence', href: 'https://github.com/trajectoryapp/trajectory/blob/main/LICENSE'},
       ],
     },
     prism: {

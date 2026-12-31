@@ -89,4 +89,4 @@ See [If it doesn't work](./sso.md#if-it-doesnt-work).
 
 ## Still stuck
 
-Turn on debug detail under **Admin**, **Logs**, and try again. Then [open an issue](https://github.com/dodgerbluee/trajectory/issues/new/choose) with your version, how you run it, and the log. Take out names and anything medical first.
+Turn on debug detail under **Admin**, **Logs**, and try again. Then [open an issue](https://github.com/trajectoryapp/trajectory/issues/new/choose) with your version, how you run it, and the log. Take out names and anything medical first.

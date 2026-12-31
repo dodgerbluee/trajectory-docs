@@ -51,4 +51,4 @@ A service worker keeps the app itself and recent `GET` responses in the browser.
 
 ## Releases
 
-Merging to `main` publishes a `dev` image to `ghcr.io/dodgerbluee/trajectory`, for testing. Numbered releases are cut by hand. [semantic-release](https://semantic-release.gitbook.io) picks the version from the commit messages.
+Merging to `main` publishes a `dev` image to `ghcr.io/trajectoryapp/trajectory`, for testing. Numbered releases are cut by hand. [semantic-release](https://semantic-release.gitbook.io) picks the version from the commit messages.

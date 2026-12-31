@@ -32,6 +32,18 @@ docker compose up -d
 
 **`Database not ready yet`.** A few of these are normal on the first start. If it goes on, look at `docker compose logs trajectory-db`.
 
+## `port is already allocated`
+
+Something else on the server uses port 3007. Set `APP_PORT` in `.env` to a free one and run `docker compose up -d` again.
+
+## `The container name "/trajectory" is already in use`
+
+There is already a container with that name, probably from an earlier try in another folder. Check with `docker ps -a`. If you don't need it, run `docker rm -f trajectory trajectory-db` and start again. That removes the containers, not the data on your disk.
+
+## The database stops with `database files are incompatible with server`
+
+The PostgreSQL version in `docker-compose.yml` was changed. Put `postgres:16-alpine` back. See [PostgreSQL](./operations.md#postgresql).
+
 ## I can't open the page
 
 - Use port 3007, or your `APP_PORT`: `http://<server>:3007`.
@@ -52,6 +64,8 @@ If the app shows the sign-in page instead of asking for a code, an account alrea
 
 **Too many attempts.** Wait 15 minutes. If everyone is blocked at once, Trajectory probably sees your proxy as the visitor. Set `TRUST_PROXY=1`. See [HTTPS](./reverse-proxy.md).
 
+**Single sign-on is down and password sign-in is off.** Set `OAUTH_ALLOW_LOCAL_LOGIN=true` in `.env` and run `docker compose up -d`. This helps people who have a password.
+
 **Forgot a password.** An administrator can set a new one under **Admin**, **Users**.
 
 **The only administrator forgot theirs.** If someone else has an account, make them an administrator, then have them set your password:
@@ -71,7 +85,7 @@ It should print `UPDATE 1`. Sign in, then change the password again in **Setting
 
 ## Uploads fail
 
-- Files have to be JPEG, PNG, GIF, WebP or PDF, up to 10 MB. Profile photos can be up to 5 MB.
+- Files have to be JPEG, PNG, GIF, WebP or PDF, up to 10 MB. HEIC photos have to be saved as JPEG first. Profile photos can be up to 5 MB.
 - A `413` error comes from the proxy. In nginx, set `client_max_body_size 12m;`.
 - `EACCES` in the log means the container can't write to `data/uploads`. The app fixes the owner when it starts, but can't on some network shares. Use a local disk, or give user ID 1001 write access on the share.
 

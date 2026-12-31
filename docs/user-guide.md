@@ -88,7 +88,7 @@ Each person belongs to one family. You can create more than one family, and you 
 
 Access is for the whole family. You can't hide one person from a member. If you need that, put them in a separate family. **Move to** in a person's menu moves them and their records.
 
-Only the owner of a family can move someone out of it, because everyone who isn't in the other family loses access. The person's page then shows who moved them, when, and between which families. Owners and parents can both delete a person, so only make someone a parent if you trust them with that.
+Only the owner of a family can delete someone or move them out of it. A move takes access away from everyone who isn't in the other family, so the person's page then shows who moved them, when, and between which families.
 
 An adult's own record is linked to their account. Other owners and parents can add visits and illnesses to it, but only that adult can change the name, birthday and photo or delete it.
 

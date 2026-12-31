@@ -44,4 +44,4 @@ jobs:
           fail-on-severity: high
 
   workflows:
-    uses: dodgerbluee/workflows/.github/workflows/lint-workflows.yml@v1
+    uses: dodgerbluee/workflows/.github/workflows/lint-workflows.yml@v2

@@ -51,11 +51,11 @@ OAUTH_ISSUER_URL=https://auth.example.com/application/o/trajectory/
 | `OAUTH_PROVIDER` | not set | `authentik` or `generic_oidc` |
 | `OAUTH_SCOPES` | `openid,profile,email` | Separated by commas |
 | `OAUTH_AUTO_REGISTER` | `true` | `false` stops new accounts |
-| `OAUTH_ALLOW_LOCAL_LOGIN` | `true` | `false` turns off username and password sign-in. Ignored while there is no provider. |
+| `OAUTH_ALLOW_LOCAL_LOGIN` | `true` | `false` turns off username and password sign-in for everyone except administrators. Ignored while there is no provider. |
 
 A provider from the Admin page wins over one from the environment with the same identifier.
 
-Test single sign-on with an administrator account before you set `OAUTH_ALLOW_LOCAL_LOGIN=false`.
+Administrators can always use a password, so that they can fix a provider that stopped working. The sign-in page has **Administrator password** for that. Versions before 0.3.0 turned it off for them too.
 
 ## The first account
 
@@ -63,7 +63,9 @@ With password sign-in on, the first account still needs the [setup code](./user-
 
 ## Existing accounts
 
-If someone's email or username matches an existing account, Trajectory asks for that account's password before it links the two. It never links them on its own. After that, either way of signing in works. An account has one single sign-on link at a time, so linking it again replaces the old one. That is also how you reconnect people after you reinstall your provider.
+To add single sign-on to your own account, open **Settings**, **Account** and press **Connect**. **Disconnect** is there too, unless single sign-on is your only way in.
+
+If someone's email or username matches an existing account, Trajectory asks for that account's password the first time they use single sign-on, before it links the two. It never links them on its own. After that, either way of signing in works. An account has one single sign-on link at a time, so linking it again replaces the old one. That is also how you reconnect people after you reinstall your provider.
 
 An account that was made by single sign-on has no password to confirm with. An administrator can set one under **Admin**, **Users**.
 

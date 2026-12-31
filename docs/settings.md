@@ -43,7 +43,7 @@ You can set this up in the app instead. [Single sign-on](./sso.md) explains both
 | `OAUTH_ISSUER_URL` | not set | The provider's issuer URL |
 | `OAUTH_SCOPES` | `openid,profile,email` | Separated by commas |
 | `OAUTH_AUTO_REGISTER` | `true` | `false` stops new accounts |
-| `OAUTH_ALLOW_LOCAL_LOGIN` | `true` | `false` turns off username and password sign-in. Ignored while there is no provider. |
+| `OAUTH_ALLOW_LOCAL_LOGIN` | `true` | `false` turns off username and password sign-in for everyone except administrators. Ignored while there is no provider. |
 
 ## Without the compose file
 

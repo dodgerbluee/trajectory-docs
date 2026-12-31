@@ -64,11 +64,11 @@ If the app shows the sign-in page instead of asking for a code, an account alrea
 
 **Too many attempts.** Wait 15 minutes. If everyone is blocked at once, Trajectory probably sees your proxy as the visitor. Set `TRUST_PROXY=1`. See [HTTPS](./reverse-proxy.md).
 
-**Single sign-on is down and password sign-in is off.** Set `OAUTH_ALLOW_LOCAL_LOGIN=true` in `.env` and run `docker compose up -d`. This helps people who have a password.
+**Single sign-on is down and password sign-in is off.** Administrators can press **Administrator password** on the sign-in page. For everyone else, set `OAUTH_ALLOW_LOCAL_LOGIN=true` in `.env` and run `docker compose up -d`. This helps people who have a password.
 
 **Forgot a password.** An administrator can set a new one under **Admin**, **Users**.
 
-**The only administrator forgot theirs.** On the server, in the folder with `docker-compose.yml`, run this with your own username. It needs version 0.3.0 or later:
+**The only administrator forgot theirs.** This also gives a password to an administrator who only had single sign-on. On the server, in the folder with `docker-compose.yml`, run this with your own username. It needs version 0.3.0 or later:
 
 ```bash
 docker compose exec trajectory node dist/cli.js reset-password your-username
@@ -88,7 +88,7 @@ Browsers only allow these over HTTPS. See [HTTPS](./reverse-proxy.md). You can s
 
 ## The page looks old after an upgrade
 
-Press **Refresh** when the app offers it, or close every tab with Trajectory and open it again.
+Close every tab with Trajectory and open it again, or press **Refresh** when the app offers it. From version 0.4.0 it switches by itself when you open it or go to another page, unless a window such as a form is open.
 
 ## Single sign-on
 

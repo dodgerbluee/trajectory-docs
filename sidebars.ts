@@ -7,13 +7,13 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Set up',
       collapsed: false,
-      items: ['quick-start', 'user-guide/first-time-setup', 'reverse-proxy', 'sso'],
+      items: ['quick-start', 'user-guide/first-time-setup', 'settings', 'reverse-proxy', 'sso'],
     },
     {
       type: 'category',
       label: 'Use and run',
       collapsed: false,
-      items: ['user-guide', 'operations', 'security', 'troubleshooting', 'faq'],
+      items: ['user-guide', 'user-guide/visits-and-illnesses', 'operations', 'security', 'troubleshooting', 'faq'],
     },
     {
       type: 'category',

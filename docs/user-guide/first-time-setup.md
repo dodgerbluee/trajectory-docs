@@ -25,7 +25,7 @@ This first account is the administrator. The code stops working once the account
 A short tour starts after you sign in. You can skip it and do the same by hand:
 
 1. Open the account menu, then **Family**, and press **Create a family**.
-2. Press **Add** and enter a name, birthday and gender. A photo is optional.
+2. Press **Add** and enter a name, birthday and gender. A photo is optional. The gender starts on male, so check it. Percentiles depend on it.
 3. Trajectory asks if you want to track your own health too. **Add me** makes a record for you. If you say no, **Add yourself** stays on the Family page.
 
 Birth weight, length and due date are on the same form. Birth weight and length become the first points on the growth charts.
@@ -34,7 +34,7 @@ Birth weight, length and due date are on the same form. Birth weight and length 
 
 Once the first account exists, nobody can sign up on their own. There are two ways to add people:
 
-- **Send an invite link.** On the Family page press **Invite someone**, pick **Parent** or **Read only**, and copy the link. Send it yourself, because Trajectory doesn't send email. A link works once and lasts 7 days.
+- **Send an invite link.** On the Family page press **Invite someone**, pick **Parent** or **Read only**, and copy the link. Send it yourself, because Trajectory doesn't send email. A link works once and lasts 7 days. It has the address you have open, so create it from the address they will use, not from `localhost`. You can copy it again only in the same browser tab. If you lose it, cancel the invite and make a new one.
 - **Open registration.** An administrator sets **New accounts** to **Anyone** under **Admin**, **Sign-in**. New users start without a family.
 
 If you use [single sign-on](../sso.md), its own **Create accounts** switch decides whether new people get an account.
@@ -43,4 +43,5 @@ If you use [single sign-on](../sso.md), its own **Create accounts** switch decid
 
 - Set the theme, date format, units and accent color under **Settings**, **Appearance**.
 - On a phone, use your browser's **Add to Home Screen** or **Install**. Reading offline needs [HTTPS](../reverse-proxy.md).
+- If your partner wants a record of their own, read [Adding a partner's own record](../user-guide.md#families-and-roles) first.
 - Read the [user guide](../user-guide.md).

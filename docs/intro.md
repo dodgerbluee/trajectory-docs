@@ -38,6 +38,8 @@ It runs as two containers, the app and a PostgreSQL database. There is no hosted
 - It has no vaccine schedule, no reminders, and it never sends email.
 - It doesn't encrypt what it stores. Use an encrypted disk if you need that. See [Security](./security.md).
 - It doesn't connect to hospital or insurance systems.
+- It has no fields for allergies or current medicines. They go in a person's notes.
+- There is no import.
 - There is no built-in two-factor sign-in. Your single sign-on provider can add it.
 
 Trajectory keeps records. It doesn't give medical advice.

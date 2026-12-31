@@ -45,11 +45,11 @@ If only your household uses it, a VPN is safer than putting it on the internet.
 
 Trajectory has no telemetry. The server only makes outside requests to a single sign-on provider that you set up. "Add to Google Calendar" opens Google in your browser with that visit's title, date and location.
 
-Request logs hold the method, the path and the visitor's IP address, never what was sent. Administrators can read them under **Admin**, **Logs**. They are kept in memory and gone after a restart, except for errors, which also go to the container's log.
+Request logs hold the method, the path and the visitor's IP address, never what was sent. Administrators can read the last 2,000 under **Admin**, **Logs**. Those are kept in memory and gone after a restart. The container's log also gets the time, method and path of each request, and any errors, but not the IP address.
 
 ## On your devices
 
-Trajectory keeps recently loaded records in the browser for offline reading. Signing out removes them. On a shared computer, always sign out when you are done.
+Trajectory keeps recently loaded records in the browser for offline reading, for up to 7 days, and photos and files for up to 30. Signing out removes them. On a shared computer, always sign out when you are done.
 
 ## Laws
 

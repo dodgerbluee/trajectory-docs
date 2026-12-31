@@ -51,7 +51,7 @@ OAUTH_ISSUER_URL=https://auth.example.com/application/o/trajectory/
 | `OAUTH_PROVIDER` | not set | `authentik` or `generic_oidc` |
 | `OAUTH_SCOPES` | `openid,profile,email` | Separated by commas |
 | `OAUTH_AUTO_REGISTER` | `true` | `false` stops new accounts |
-| `OAUTH_ALLOW_LOCAL_LOGIN` | `true` | `false` turns off username and password sign-in |
+| `OAUTH_ALLOW_LOCAL_LOGIN` | `true` | `false` turns off username and password sign-in. Ignored while there is no provider. |
 
 A provider from the Admin page wins over one from the environment with the same identifier.
 

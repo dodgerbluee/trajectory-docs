@@ -6,11 +6,11 @@ title: Security
 
 What Trajectory does to protect your records, and what it leaves to you.
 
-To report a vulnerability, use [GitHub's private form](https://github.com/dodgerbluee/trajectory/security/advisories/new). Please don't open a public issue.
+To report a vulnerability, use [GitHub's private form](https://github.com/trajectoryapp/trajectory/security/advisories/new). Please don't open a public issue.
 
 ## Your part
 
-- **Use HTTPS** if you open Trajectory from outside your home. It doesn't do TLS or send an HSTS header itself. See [Reverse proxy](./reverse-proxy.md).
+- **Use HTTPS** if you open Trajectory from outside your home. Trajectory doesn't provide it. A reverse proxy does. See [HTTPS](./reverse-proxy.md).
 - **Encrypt the disk** if someone could take the server. The database, attachments and photos are stored unencrypted, so anyone who can read the disk can read them. LUKS or ZFS encryption works.
 - **Encrypt backups** that leave your network.
 - **Keep it updated.** Watch the repository for releases on GitHub.

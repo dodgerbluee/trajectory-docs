@@ -7,7 +7,7 @@ title: Development
 You need Docker, Git and Node.js. CI uses Node.js 26.
 
 ```bash
-git clone https://github.com/dodgerbluee/trajectory.git
+git clone https://github.com/trajectoryapp/trajectory.git
 cd trajectory
 cp .env.example .env
 npm run install:all
@@ -25,14 +25,14 @@ npm run db:seed --prefix backend
 
 It prints the username and password.
 
-[CONTRIBUTING.md](https://github.com/dodgerbluee/trajectory/blob/main/CONTRIBUTING.md) covers tests, commit messages and pull requests.
+[CONTRIBUTING.md](https://github.com/trajectoryapp/trajectory/blob/main/CONTRIBUTING.md) covers tests, commit messages and pull requests.
 
 ## This site
 
-The documentation is in [trajectory-docs](https://github.com/dodgerbluee/trajectory-docs).
+The documentation is in [trajectory-docs](https://github.com/trajectoryapp/trajectory-docs).
 
 ```bash
-git clone https://github.com/dodgerbluee/trajectory-docs.git
+git clone https://github.com/trajectoryapp/trajectory-docs.git
 cd trajectory-docs
 npm ci
 npm start

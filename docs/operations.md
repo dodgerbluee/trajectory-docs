@@ -66,7 +66,7 @@ docker compose up -d
 
 ## Upgrade
 
-1. Read the [release notes](https://github.com/dodgerbluee/trajectory/releases).
+1. Read the [release notes](https://github.com/trajectoryapp/trajectory/releases).
 2. [Back up](#back-up).
 3. If you pinned a version, change `TRAJECTORY_VERSION` in `.env`.
 4. Pull and restart:
@@ -79,11 +79,21 @@ docker compose up -d
 
 The app updates the database when it starts.
 
+### If you installed before 0.2.2
+
+The image moved. The old address, `ghcr.io/dodgerbluee/trajectory`, still works but gets no new versions. In `docker-compose.yml`, change the image line to:
+
+```yaml
+    image: ghcr.io/trajectoryapp/trajectory:${TRAJECTORY_VERSION:-latest}
+```
+
+If `TRAJECTORY_VERSION` in `.env` is older than `0.2.2`, change that too. Then pull and restart as above. Your data stays where it is.
+
 ### Which version to run
 
 | `TRAJECTORY_VERSION` | You get |
 |---|---|
-| `0.2.0` | Exactly that release |
+| `0.2.2` | Exactly that release |
 | `0.2` | The newest fix for 0.2 |
 | `latest` | The newest release that has been tested on a fresh install. It can be a little behind. |
 
@@ -93,7 +103,7 @@ Pinning a version means an upgrade happens only when you decide.
 
 Database changes only go forward, so an older version may not work with a newer database. To go back:
 
-1. Set `TRAJECTORY_VERSION` to the version you had.
+1. Set `TRAJECTORY_VERSION` to the version you had. For anything older than 0.2.2, also change the image back to `ghcr.io/dodgerbluee/trajectory`.
 2. Follow [Restore](#restore) with the backup from before the upgrade.
 
 Anything you entered after that backup is lost.
@@ -111,7 +121,7 @@ To upgrade:
    docker compose -f docker-compose.prod.yml down
    ```
 
-3. Get the [new `docker-compose.yml`](https://github.com/dodgerbluee/trajectory/blob/main/deploy/docker-compose.yml), and put your old volume lines back:
+3. Get the [new `docker-compose.yml`](https://github.com/trajectoryapp/trajectory/blob/main/deploy/docker-compose.yml), and put your old volume lines back:
 
    ```yaml
    services:

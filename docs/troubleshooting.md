@@ -68,20 +68,13 @@ If the app shows the sign-in page instead of asking for a code, an account alrea
 
 **Forgot a password.** An administrator can set a new one under **Admin**, **Users**.
 
-**The only administrator forgot theirs.** If someone else has an account, make them an administrator, then have them set your password:
+**The only administrator forgot theirs.** On the server, in the folder with `docker-compose.yml`, run this with your own username. It needs version 0.3.0 or later:
 
 ```bash
-docker compose exec trajectory-db psql -U trajectory_user -d trajectory -c "UPDATE users SET is_instance_admin = true WHERE username = 'their-username'"
+docker compose exec trajectory node dist/cli.js reset-password your-username
 ```
 
-If nobody else has one, make a bcrypt hash of a new password and store it. Change `New-Passw0rd` and `your-username`:
-
-```bash
-hash=$(docker compose exec -T trajectory node --input-type=module -e "import b from 'bcryptjs'; console.log(b.hashSync('New-Passw0rd', 12))")
-echo "UPDATE users SET password_hash = '$hash', failed_login_attempts = 0, locked_until = NULL WHERE username = 'your-username';" | docker compose exec -T trajectory-db psql -U trajectory_user -d trajectory
-```
-
-It should print `UPDATE 1`. Sign in, then change the password again in **Settings**, since this one is in your shell history.
+It prints a new password, signs you out everywhere and ends a lock. Sign in with it, then change it in **Settings**, **Account**.
 
 ## Uploads fail
 

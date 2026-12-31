@@ -24,7 +24,7 @@ If only your household uses it, a VPN is safer than putting it on the internet.
 
 - The first account needs a code from the server log, so a stranger who finds a new install can't claim it.
 - After that, registration is closed. People join with an invite link that works once and expires after 7 days, or an administrator opens registration.
-- Passwords are hashed with bcrypt (12 rounds). They need 8 characters with upper case, lower case, a number and a symbol.
+- Passwords are hashed with argon2id and need at least 10 characters. Ones set before version 0.3.0 keep working. They were hashed with bcrypt, and change to argon2id the next time their owner signs in.
 - Five failed attempts on one account from one address block that pair for 15 minutes. So do 50 failed attempts from one address in total. Ten failed sign-ins in a row lock the account for 15 minutes.
 - There is no two-factor sign-in. Use [single sign-on](./sso.md) with a provider that has it.
 

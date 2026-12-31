@@ -10,7 +10,7 @@ It is source-available and free for noncommercial use, under the [PolyForm Nonco
 
 ### Can I use it for adults?
 
-Yes. **Add yourself** makes a record linked to your account. An adult who doesn't have an account can be added like anyone else. From age 18 the visit form leaves out percentiles and head size. If two adults want their own records in one family, read [Families and roles](./user-guide.md#families-and-roles) first.
+Yes. **Add yourself** makes a record linked to your account. An adult who doesn't have an account can be added like anyone else. From age 18 the visit form leaves out percentiles and head size.
 
 ### Does it support kilograms, centimeters and Celsius?
 

@@ -109,16 +109,15 @@ The person who creates a family is its owner. There is one owner, and it can't b
 
 Access is for the whole family. You can't hide one person from a member. If you need that, put them in a separate family. **Move to** in a person's menu moves them and their records.
 
-Only the owner of a family can delete someone or move them out of it. A move takes access away from everyone who isn't in the other family, so the person's page then shows who moved them, when, and between which families.
+Only the owner of a family can delete someone or move them out of it, except for an adult's own record. A move takes access away from everyone who isn't in the other family, so the person's page then shows who moved them, when, and between which families.
 
-An adult's own record is linked to their account. Other owners and parents can add visits and illnesses to it, but only that adult can change the name, birthday and photo or delete it. It can't be moved, and it follows its owner out of the family if they leave or are removed.
+An adult's own record is linked to their account. Other owners and parents can add visits and illnesses to it, but only that adult can change the name, birthday and photo or delete it. Only they can move it to another family, and it goes with them if they leave or are removed.
 
-:::note[Adding a partner's own record]
+**Add me** and **Add yourself** put the record in a family where the person is an owner or parent, so a partner who joined with an invite shows up next to everyone else. If they have more than one such family, they pick. Someone who can only view a family gets a new one of their own, called "My Family", which nobody else sees.
 
-**Add me** and **Add yourself** put the record in the family that the person owns, and make a new one called "My Family" if they own none. So someone who joined with an invite gets their record in a separate family, where the rest of you can't see it. There are two ways to share it:
+:::note[Added yourself before 0.2.3?]
 
-- They send you an invite link to their own family.
-- Someone uses **Add** in the shared family and enters them like anyone else. Then the record isn't linked to their account, and any owner or parent can edit it.
+Then your record may be in a separate "My Family". Open **Settings**, **Family**, press your name and choose **Move to** and the family you share.
 
 :::
 

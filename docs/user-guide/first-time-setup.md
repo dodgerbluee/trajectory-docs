@@ -43,5 +43,5 @@ If you use [single sign-on](../sso.md), its own **Create accounts** switch decid
 
 - Set the theme, date format, units and accent color under **Settings**, **Appearance**.
 - On a phone, use your browser's **Add to Home Screen** or **Install**. Reading offline needs [HTTPS](../reverse-proxy.md).
-- If your partner wants a record of their own, read [Adding a partner's own record](../user-guide.md#families-and-roles) first.
+- Invite your partner as a **Parent**. **Add me** then puts their own record in the same family.
 - Read the [user guide](../user-guide.md).

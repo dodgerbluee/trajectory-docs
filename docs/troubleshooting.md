@@ -46,7 +46,7 @@ docker compose logs trajectory | grep -A 3 "setup code"
 
 It is only printed while there are no users. After a restart there is a new code and the old one stops working.
 
-If the app shows the sign-in page instead of asking for a code, an account already exists.
+If the app shows the sign-in page instead of asking for a code, an account already exists, or only single sign-on is allowed. On version 0.2.0, press **Create an account** to get to the code.
 
 ## I'm locked out
 

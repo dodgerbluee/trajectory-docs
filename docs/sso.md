@@ -16,7 +16,7 @@ https://trajectory.example.com/api/auth/oauth/callback
 
 Use the address you open Trajectory with. Behind a reverse proxy, set `TRUST_PROXY=1` first, or Trajectory sends an `http://` address and your provider refuses it. The redirect URL is the same for every provider.
 
-Trajectory asks for the `openid`, `profile` and `email` scopes. It uses `sub` to recognise a person, and `preferred_username` and `email` to name the account.
+Trajectory asks for the `openid`, `profile` and `email` scopes. `openid` is always included. Your provider has to answer with a signed ID token, which every OpenID Connect provider does. Trajectory uses `sub` to recognise a person, and `preferred_username` and `email` to name the account.
 
 ## 2. Add it to Trajectory
 
@@ -71,6 +71,6 @@ An account that was made by single sign-on has no password to confirm with. An a
 
 - **The provider says the redirect URL is wrong.** Compare the one it received with the one you set. If it starts with `http://` or has the wrong host name, set `TRUST_PROXY=1` and check that your proxy passes `X-Forwarded-Proto` and the host name. See [Reverse proxy](./reverse-proxy.md).
 - **"Sign-in service is currently unavailable."** The `trajectory` container can't load `<issuer>/.well-known/openid-configuration`. Check the address, and that the container can reach your provider by that name.
-- **"Sign-in verification failed."** The issuer or client ID doesn't match, or the server's clock is off.
+- **"Sign-in verification failed."** The issuer or client ID doesn't match, the server's clock is off, or the provider sent no ID token.
 
 The log has the full reason: `docker compose logs trajectory`.

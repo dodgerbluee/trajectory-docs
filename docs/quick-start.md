@@ -1,115 +1,79 @@
 ---
-sidebar_position: 2
+title: Install
 ---
 
-# Quick Start
+# Install
 
-Get Trajectory up and running in minutes using Docker Compose.
+You need a machine that runs Docker with the Compose plugin (`docker compose version` should print a version). The image is built for amd64 and arm64, so a Raspberry Pi with a 64-bit system works.
 
-## Prerequisites
-
-Before you begin, ensure you have:
-
-- **Docker** and **Docker Compose** installed
-- A server or machine to host the application
-- Basic knowledge of Docker and command line
-- (Recommended) A reverse proxy for HTTPS (Nginx, Caddy, Nginx Proxy Manager)
-
-## Installation Steps
-
-### 1. Download Configuration Files
-
-Download the production Docker Compose file and environment template:
-
-- [`example/docker-compose.prod.yml`](https://github.com/dodgerbluee/trajectory/blob/main/example/docker-compose.prod.yml)
-- [`example/.env.prod.example`](https://github.com/dodgerbluee/trajectory/blob/main/example/.env.prod.example)
+## 1. Get the files
 
 ```bash
-# Create a directory for Trajectory
 mkdir trajectory && cd trajectory
-
-# Download docker-compose.prod.yml
-curl -O https://raw.githubusercontent.com/dodgerbluee/trajectory/main/example/docker-compose.prod.yml
-
-# Download .env.prod.example
-curl -O https://raw.githubusercontent.com/dodgerbluee/trajectory/main/example/.env.prod.example
+curl -fsSL -o docker-compose.yml https://raw.githubusercontent.com/dodgerbluee/trajectory/main/deploy/docker-compose.yml
+curl -fsSL -o .env https://raw.githubusercontent.com/dodgerbluee/trajectory/main/deploy/.env.example
 ```
 
-Before starting, update the local volume paths in `docker-compose.prod.yml` to match your host filesystem. These paths should exist and be writable on your server. The first block is for the `trajectory` app container, and the second block is for the `trajectory-db` database container:
+## 2. Fill in the secrets
 
-```yaml
-services:
-	trajectory:
-		volumes:
-			- /docker/trajectory/uploads_data:/app/uploads
-			- /docker/trajectory/avatars_data:/app/avatars
-	trajectory-db:
-		volumes:
-			- /docker/trajectory/data:/var/lib/postgresql/data
-```
-
-### 2. Configure Environment
-
-Copy the environment template:
+Run this three times and put each result in `.env`:
 
 ```bash
-cp .env.prod.example .env
+openssl rand -hex 32
 ```
 
-Edit `.env` and set the following **required** values:
+```bash title=".env"
+DB_PASSWORD=<first value>
+JWT_SECRET=<second value>
+JWT_REFRESH_SECRET=<third value>
+```
+
+Keep to letters and numbers for `DB_PASSWORD`, because it goes into a connection URL. Use a different value for each one. Nothing starts while one of them is empty, and the app stops if a JWT secret is shorter than 32 characters, still the example text, or the same as the other.
+
+Set `DB_PASSWORD` before the first start. PostgreSQL stores it when it creates the database, and changing `.env` later doesn't change it.
+
+## 3. Start it
 
 ```bash
-# Strong database password
-DB_PASSWORD=your_secure_password_here
-
-# JWT secrets (generate strong random strings)
-JWT_SECRET=your_jwt_secret_here
-JWT_REFRESH_SECRET=your_jwt_refresh_secret_here
-
-# Your app image (e.g., from GitHub Container Registry)
-IMAGE=ghcr.io/dodgerbluee/trajectory:latest
+docker compose up -d
 ```
 
-:::danger Security Warning
-**NEVER use placeholder or example secrets in production.** The application will not start in production mode with default/placeholder secrets. Generate strong, unique secrets for each deployment.
-:::
-
-### 3. Start the Application
+Open `http://<server>:3007`. The app asks for a one-time code. Find it in the log:
 
 ```bash
-docker-compose -f docker-compose.prod.yml up -d
+docker compose logs trajectory
 ```
 
-This will start:
-- PostgreSQL database
-- Backend API server
-- Frontend web application
+[First-time setup](./user-guide/first-time-setup.md) takes it from there.
 
-### 4. Access the Application
+## What you get
 
-1. Put the app behind HTTPS using a reverse proxy (see [Security → Deployment](./security/deployment.md))
-2. Open your browser to your domain
-3. Register the first user (this becomes the admin)
-4. Start adding children and tracking health data!
+| Service | What it is | Data on your disk |
+|---|---|---|
+| `trajectory` | The web app and its API | `./data/uploads`, `./data/avatars` |
+| `trajectory-db` | PostgreSQL 16 | `./data/db` |
 
-### 5. Stop the Application
+The database isn't published to your network. Only the app can reach it.
 
-When needed, you can stop Trajectory with:
+## Settings
 
-```bash
-docker-compose -f docker-compose.prod.yml down
-```
+All of these go in `.env`. Run `docker compose up -d` after a change.
 
-## Next Steps
+| Variable | Default | What it does |
+|---|---|---|
+| `DB_PASSWORD` | none | Database password. Required. |
+| `JWT_SECRET` | none | Signs access tokens. Required. |
+| `JWT_REFRESH_SECRET` | none | Signs refresh tokens. Required. |
+| `TRAJECTORY_VERSION` | `latest` | Image tag to run, such as `0.2.0` or `0.2`. No `v` in front. |
+| `APP_PORT` | `3007` | Port on your server. |
+| `TZ` | `UTC` | Your time zone, such as `America/Chicago`. It decides which day is today. |
+| `TRUST_PROXY` | not set | Set to `1` behind one reverse proxy. See [Reverse proxy](./reverse-proxy.md). |
+| `OAUTH_*` | not set | See [Single sign-on](./sso.md). |
 
-Now that you have Trajectory running:
+## Portainer
 
-- 📖 Read the [Operations Guide](./operations.md) for production backups and updates
-- 🔐 Review the [Security](./security.md) guide for best practices
-- 🛠️ Check out the [Development](./development.md) guide if you want to contribute
+Paste `docker-compose.yml` into a new stack and add the variables under **Environment variables**. Portainer keeps stacks in its own folder, so replace the `./data/...` paths with full paths on your server.
 
-## Getting Help
+## Before you use it for real
 
-- Check the [Troubleshooting](./troubleshooting.md) guide for common issues
-- Review existing [GitHub Issues](https://github.com/dodgerbluee/trajectory/issues)
-- Open a new issue if you encounter a bug
+Put it [behind HTTPS](./reverse-proxy.md) if you open it from outside your home, and [set up backups](./operations.md).

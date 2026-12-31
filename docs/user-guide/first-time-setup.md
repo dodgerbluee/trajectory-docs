@@ -1,117 +1,46 @@
 ---
-sidebar_position: 1
-title: First Time Setup
+title: First-time setup
 ---
 
-# First Time Setup
+# First-time setup
 
-Welcome to Trajectory! This guide will help you register your instance admin account and get started tracking your family's health data.
+## Create the first account
 
-## Before You Start
+1. Open Trajectory in a browser. With no users yet, it asks for a one-time code.
+2. Get the code from the server:
 
-When you first deploy Trajectory, a **registration code** is generated and displayed in the server logs. This code is required to create the first user account and claim instance admin status.
+   ```bash
+   docker compose logs trajectory
+   ```
 
-:::info Instance Admin
-The first user who registers becomes the **instance admin** and can manage other users, family memberships, and instance-wide settings. After the first user is created, the registration code is invalidated for security.
-:::
+   Look for `setup code`. It has the form `XXXX-XXXX-XXXX`. If the container was restarted, use the last one in the log.
+3. Enter the code, then pick a username and password. Email is optional.
 
----
+Passwords need at least 8 characters, with an uppercase letter, a lowercase letter, a number and a symbol.
 
-## Step 1: Find Your Registration Code
+This first account is the administrator. The code stops working once the account exists.
 
-When your Trajectory instance starts, check your server logs for the registration code:
+## Create a family and add people
 
-```
-🔐 FIRST USER REGISTRATION CODE
-⚠️  [Your-Code-Here]
-⚠️  This code is required to create the first user account.
-⚠️  The code will be invalidated after the first user is created.
-```
+A short tour starts after you sign in. You can skip it and do the same by hand:
 
-**Docker:** Run `docker compose logs` to view logs and find the code.
+1. Open the account menu, then **Family**, and press **Create a family**.
+2. Press **Add** and enter a name, birthday and gender. A photo is optional.
+3. Trajectory asks if you want to track your own health too. **Add me** makes a record for you. If you say no, **Add yourself** stays on the Family page.
 
-**Kubernetes/Manual:** Check your application logs for the code.
+Birth weight, length and due date are on the same form. Birth weight and length become the first points on the growth charts.
 
----
+## Let others in
 
-## Step 2: Create Your Admin Account
+Once the first account exists, nobody can sign up on their own. There are two ways to add people:
 
-1. Go to your Trajectory URL (for example, `https://trajectory.yourdomain.com`)
-2. Click **Sign Up**
-3. Fill in your details:
-   - **Email:** Your email address
-   - **Username:** Your login username
-   - **Password:** Create a strong password
-4. **Paste your registration code** in the "Registration Code" field
-5. Click **Create Account**
+- **Send an invite link.** On the Family page press **Invite someone**, pick **Parent** or **Read only**, and copy the link. Send it yourself, because Trajectory doesn't send email. A link works once and lasts 7 days.
+- **Open registration.** An administrator sets **New accounts** to **Anyone** under **Admin**, **Sign-in**. New users start without a family.
 
-:::tip Strong Passwords
-Use a strong, unique password for your admin account. This account has full access to your instance and all user data.
-:::
+If you use [single sign-on](../sso.md), its own **Create accounts** switch decides whether new people get an account.
 
-You are now the **instance admin** and can manage your instance!
+## Then
 
----
-
-## Step 3: Add Your First Child
-
-Now that you have your admin account, let's add your first child's profile.
-
-1. Click **Add Child**
-2. Enter the basics:
-   - **Name:** Child's full name
-   - **Date of Birth:** Their birthday
-   - **Sex:** As recorded in medical records
-3. Click **Save**
-
-### Screenshot Placeholder: Add Child
-<!-- ![Add Child](./screenshots/add-child-form.png) -->
-*Add a child profile to start tracking their health data*
-
----
-
-## Step 4: Configure Your Preferences
-
-Before you start tracking, customize your settings:
-
-1. Go to **Settings** (usually in the top menu or profile dropdown)
-2. **Measurement Units:** Choose your preferred units (metric or imperial)
-3. **Timezone:** Set your timezone for dates and times
-4. **Other Preferences:** Customize as needed
-
----
-
-## Start Tracking
-
-Your child's dashboard shows recent visits, growth trends, and quick actions. You're all set!
-
----
-
-## Next Steps
-
-Now that you're set up, you're ready to start tracking health data:
-
-- 📈 **[Add Your First Measurement](./tracking-growth.md#adding-measurements)** - Record height and weight
-- 🏥 **[Record a Doctor's Visit](./recording-visits.md#wellness-checkups)** - Track a recent appointment
-- 💉 **[Add Vaccination Records](./vaccinations-medical-events.md#adding-vaccinations)** - Keep immunizations up to date
-- 📎 **[Upload Documents](./documents-attachments.md#uploading-files)** - Add medical records or test results
-- 👥 **[Family User Management](./family-user-management.md)** - Invite other caregivers
-
-## Admin Tasks
-
-As an instance admin, you can:
-
-- **Manage Users:** View all users and their activity
-- **Manage Families:** Control family memberships
-- **System Settings:** Configure instance-wide preferences
-- **Backups:** Set up data backups and maintenance
-
-See the [Operations Guide](../operations.md) for admin tasks.
-
----
-
-## Need Help?
-
-- Check the [Troubleshooting Guide](../troubleshooting.md)
-- Review the [FAQ](../faq.md)
-- Open an issue on [GitHub](https://github.com/dodgerbluee/trajectory/issues)
+- Set the theme, date format, units and accent color under **Settings**, **Appearance**.
+- On a phone, use your browser's **Add to Home Screen** or **Install**. This needs HTTPS.
+- Read the [user guide](../user-guide.md).

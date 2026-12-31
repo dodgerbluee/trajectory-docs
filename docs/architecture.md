@@ -5,9 +5,9 @@ title: Architecture
 # Architecture
 
 ```text
-browser ── HTTPS ── reverse proxy ── HTTP ── trajectory ── trajectory-db
-                                                 │
-                                       uploads and avatars on disk
+browser ── (reverse proxy, optional) ── trajectory ── trajectory-db
+                                          │
+                                uploads and avatars on disk
 ```
 
 Production is one app container and one PostgreSQL 16 container. The app container runs a Node.js server that answers `/api` and serves the built web page for everything else.

@@ -50,7 +50,7 @@ If the app shows the sign-in page instead of asking for a code, an account alrea
 
 ## I'm locked out
 
-**Too many attempts.** Wait 15 minutes. If everyone is blocked at once, Trajectory probably sees your proxy as the visitor. Set `TRUST_PROXY=1`. See [Reverse proxy](./reverse-proxy.md).
+**Too many attempts.** Wait 15 minutes. If everyone is blocked at once, Trajectory probably sees your proxy as the visitor. Set `TRUST_PROXY=1`. See [HTTPS](./reverse-proxy.md).
 
 **Forgot a password.** An administrator can set a new one under **Admin**, **Users**.
 
@@ -77,7 +77,7 @@ It should print `UPDATE 1`. Sign in, then change the password again in **Setting
 
 ## The copy button or offline reading doesn't work
 
-Browsers only allow these over HTTPS. See [Reverse proxy](./reverse-proxy.md). You can still select an invite link and copy it by hand.
+Browsers only allow these over HTTPS. See [HTTPS](./reverse-proxy.md). You can still select an invite link and copy it by hand.
 
 ## The page looks old after an upgrade
 

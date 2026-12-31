@@ -38,7 +38,7 @@ Yes. Send them an invite link and pick **Parent** or **Read only**. Access cover
 
 ### Is there a phone app?
 
-There is no app store version. Install it from the browser with **Add to Home Screen**. This needs HTTPS.
+There is no app store version. Install it from the browser with **Add to Home Screen**. Without HTTPS it may open as a normal browser tab, and it can't show records offline.
 
 ### What does it need to run?
 

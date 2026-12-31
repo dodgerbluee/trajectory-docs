@@ -42,5 +42,5 @@ If you use [single sign-on](../sso.md), its own **Create accounts** switch decid
 ## Then
 
 - Set the theme, date format, units and accent color under **Settings**, **Appearance**.
-- On a phone, use your browser's **Add to Home Screen** or **Install**. This needs HTTPS.
+- On a phone, use your browser's **Add to Home Screen** or **Install**. Reading offline needs [HTTPS](../reverse-proxy.md).
 - Read the [user guide](../user-guide.md).

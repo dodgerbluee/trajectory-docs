@@ -1,74 +1,36 @@
 ---
-title: Reverse proxy and HTTPS
+title: HTTPS (optional)
 ---
 
-# Reverse proxy and HTTPS
+# HTTPS (optional)
 
-Trajectory speaks plain HTTP on port 3007. Put a reverse proxy with a certificate in front of it if you open it from anywhere but your own network. Installing it on a phone and reading offline also need HTTPS.
+Trajectory works over plain HTTP at `http://<server>:3007`. On your home network you can stop there. What you miss without HTTPS:
 
-If you only need it for your household, a VPN such as WireGuard or Tailscale keeps it off the public internet.
+- Reading records offline.
+- The button that copies an invite link. You can still copy the link by hand.
+- Encryption between your browser and the server. Don't open Trajectory to the internet without it.
+
+Trajectory has no HTTPS of its own. A reverse proxy in front of it adds that. If you already run one, point it at port 3007 and check the settings below.
 
 ## Settings
 
-Add this to `.env` when there is exactly one proxy in front of Trajectory, then run `docker compose up -d`:
+Add this to `.env`, then run `docker compose up -d`:
 
 ```bash title=".env"
 TRUST_PROXY=1
 ```
 
-Trajectory then reads the visitor's address, the scheme and the host name from the headers the proxy sends. Without it, everyone seems to come from the proxy and shares one login limit, and single sign-on gets an `http://` address.
+Trajectory then takes the visitor's address and `https` from the headers that the proxy sends. Without it, all visitors look like one, so they share a sign-in limit, and [single sign-on](./sso.md) sends your provider an `http://` address.
 
-Leave it unset if people connect to port 3007 directly. Otherwise they could send a false address and get around the limits.
+`1` means one proxy. Only set it if people can't get to port 3007 without going through the proxy. Anyone who can may send a false address and get around the sign-in limit.
 
-The proxy has to pass the original host name and scheme, and allow request bodies over 10 MB for uploads. Trajectory has to be at the root of a host name. A path such as `example.com/trajectory` doesn't work.
+## What the proxy has to do
 
-## Caddy
+| Setting | Why |
+|---|---|
+| Pass the original `Host` | Single sign-on builds its address from it |
+| Send `X-Forwarded-Proto` and `X-Forwarded-For` | Tells Trajectory about `https` and the visitor's address |
+| Allow uploads over 10 MB | nginx stops at 1 MB unless you set `client_max_body_size 12m;` |
+| Use a whole host name, such as `trajectory.example.com` | A path such as `example.com/trajectory` doesn't work |
 
-```text title="Caddyfile"
-trajectory.example.com {
-    reverse_proxy 127.0.0.1:3007
-}
-```
-
-Caddy gets the certificate and sets the headers for you.
-
-## nginx
-
-```nginx
-server {
-    listen 443 ssl;
-    server_name trajectory.example.com;
-
-    ssl_certificate     /etc/letsencrypt/live/trajectory.example.com/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/trajectory.example.com/privkey.pem;
-
-    client_max_body_size 12m;
-
-    location / {
-        proxy_pass http://127.0.0.1:3007;
-        proxy_set_header Host $host;
-        proxy_set_header X-Forwarded-Host $host;
-        proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-    }
-}
-
-server {
-    listen 80;
-    server_name trajectory.example.com;
-    return 301 https://$host$request_uri;
-}
-```
-
-nginx refuses uploads over 1 MB unless you set `client_max_body_size`.
-
-In Nginx Proxy Manager, point a proxy host at port 3007 with scheme `http`, and put `client_max_body_size 12m;` in the **Advanced** tab.
-
-## Keep port 3007 private
-
-With the proxy on the same machine, change the port line in `docker-compose.yml` so that only the proxy can connect:
-
-```yaml
-    ports:
-      - "127.0.0.1:${APP_PORT:-3007}:5017"
-```
+This was tested with version 0.2.2 behind nginx and Caddy. Caddy needs only `reverse_proxy` and the address, because it does the rest by default. For anything else, such as certificates, follow your proxy's own documentation.

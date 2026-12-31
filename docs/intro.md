@@ -38,8 +38,7 @@ Trajectory keeps records. It doesn't give medical advice.
 
 1. [Install it](./quick-start.md)
 2. [Set up the first account](./user-guide/first-time-setup.md)
-3. [Put it behind HTTPS](./reverse-proxy.md)
-4. [Set up backups](./operations.md)
+3. [Set up backups](./operations.md)
 
 ## Licence
 

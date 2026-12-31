@@ -69,7 +69,7 @@ An account that was made by single sign-on has no password to confirm with. An a
 
 ## If it doesn't work
 
-- **The provider says the redirect URL is wrong.** Compare the one it received with the one you set. If it starts with `http://` or has the wrong host name, set `TRUST_PROXY=1` and check that your proxy passes `X-Forwarded-Proto` and the host name. See [Reverse proxy](./reverse-proxy.md).
+- **The provider says the redirect URL is wrong.** Compare the one it received with the one you set. If it starts with `http://` or has the wrong host name, set `TRUST_PROXY=1` and check that your proxy passes `X-Forwarded-Proto` and the host name. See [HTTPS](./reverse-proxy.md).
 - **"Sign-in service is currently unavailable."** The `trajectory` container can't load `<issuer>/.well-known/openid-configuration`. Check the address, and that the container can reach your provider by that name.
 - **"Sign-in verification failed."** The issuer or client ID doesn't match, the server's clock is off, or the provider sent no ID token.
 

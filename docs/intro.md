@@ -4,13 +4,21 @@ sidebar_label: Introduction
 slug: /
 ---
 
+import ThemedImage from '@theme/ThemedImage';
+
 # Trajectory
 
 Trajectory is a web app for keeping your family's medical records on your own server. You log doctor visits, illnesses, measurements, vaccines and files for each person, and it shows you growth charts, sick days and what is coming up.
 
 It runs as two containers, the app and a PostgreSQL database. There is no hosted version, no telemetry and no account with anyone else.
 
-![The Trajectory home page](https://raw.githubusercontent.com/trajectoryapp/trajectory/main/docs/images/home.png)
+<ThemedImage
+  alt="The Trajectory home page"
+  sources={{
+    light: 'https://raw.githubusercontent.com/trajectoryapp/trajectory/main/docs/images/home.png',
+    dark: 'https://raw.githubusercontent.com/trajectoryapp/trajectory/main/docs/images/home-dark.png',
+  }}
+/>
 
 ## What it does
 

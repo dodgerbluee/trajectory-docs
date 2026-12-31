@@ -10,7 +10,7 @@ It is source-available and free for noncommercial use, under the [PolyForm Nonco
 
 ### Can I use it for adults?
 
-Yes. **Add yourself** makes a record linked to your account, without the percentile fields. An adult who doesn't have an account can be added like anyone else.
+Yes. **Add yourself** makes a record linked to your account. An adult who doesn't have an account can be added like anyone else. From age 18 the visit form leaves out percentiles and head size. If two adults want their own records in one family, read [Families and roles](./user-guide.md#families-and-roles) first.
 
 ### Does it support kilograms, centimeters and Celsius?
 
@@ -28,6 +28,10 @@ No. It shows upcoming visits on the Home page, and you can add them to your cale
 
 There is no import. You enter visits by hand, and can attach the original papers as images or PDFs.
 
+### Where do allergies and regular medicines go?
+
+In the person's notes, which show at the top of their page. They have no fields of their own.
+
 ### Can I get my data out?
 
 Yes. **Settings**, **Your data**, **Export** makes a ZIP with JSON, a readable page and all your files. The database is plain PostgreSQL, so you can query it too.
@@ -42,7 +46,19 @@ There is no app store version. Install it from the browser with **Add to Home Sc
 
 ### What does it need to run?
 
-Docker, on amd64 or arm64. It runs two small containers. Attachments take most of the space.
+Docker, on amd64 or arm64. It runs two small containers, which together use about 200 MB of memory when idle. See [Install](./quick-start.md).
+
+### Is there an API?
+
+Not a public one. The web app uses a JSON API under `/api`, but it isn't documented, has no API keys, and can change in any release.
+
+### Which languages does it have?
+
+English only. You can pick the date format and the units.
+
+### Does it tell me about new versions?
+
+No, because it never contacts anyone. Watch the [repository](https://github.com/trajectoryapp/trajectory) for releases. The version in the account menu links to its release notes.
 
 ### Can I use my own PostgreSQL server?
 
@@ -54,7 +70,7 @@ It isn't a supported way to install, but the [development setup](./development.m
 
 ### How do I delete a user?
 
-There is no button for it. Remove them from the family, and they lose access to its records.
+There is no button for it. Remove them from the family, and they lose access to its records. They can still sign in, and keep any record of their own. To stop that too, an administrator can set a password they don't know, unless they use single sign-on.
 
 ### How can I help?
 

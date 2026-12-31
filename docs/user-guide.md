@@ -6,6 +6,14 @@ title: User guide
 
 There are four main pages: **Home**, **Visits**, **Illness** and **Trends**. On a computer they are in the sidebar with each person below them. On a phone they are along the bottom, with **+** for a new visit.
 
+## People
+
+Each person has a page with their growth, visits, illnesses, vaccines and files. **Edit** changes their name, birthday, gender, birth measurements and notes.
+
+- **Notes** show at the top of the page. Use them for allergies, conditions and long-term medicines, because those have no fields of their own.
+- **Gender** is female or male, and percentiles go by it. The form starts on male, so check it.
+- **Due date** is only shown. It doesn't change the percentiles.
+
 ## Visits
 
 Press **Log a visit**, pick who it was for and what kind:
@@ -18,7 +26,7 @@ Press **Log a visit**, pick who it was for and what kind:
 | Vision | Refraction for each eye, glasses or contacts ordered |
 | Dental | Procedure, cavities, X-rays, fluoride, sealants |
 
-You can add any of these sections to any visit, as well as **Vaccines** and **Prescriptions**. Every visit also takes a time, location, doctor, notes, tags and files.
+You can add any of these sections to any visit, as well as **Vaccines** and **Prescriptions**. Every visit also takes a time, location, doctor, notes, tags and files. [Visit and illness fields](./user-guide/visits-and-illnesses.md) goes through all of them.
 
 A sick visit can add the illness to the illness list at the same time, so it counts towards sick days.
 
@@ -46,17 +54,26 @@ Trajectory calculates percentiles from a child's age, sex and measurements. It u
 
 - When you fill in a visit, the calculated number shows in gray, marked "auto". Leave the field empty to use it.
 - If you type in the doctor's number, Trajectory shows that one instead.
-- BMI is worked out from height and weight from age 2. BMI percentiles start at 2, and head size percentiles stop there.
+- Not every age has every percentile:
+
+  | Measurement | Ages |
+  |---|---|
+  | Height, weight | Birth to the 20th birthday |
+  | Head size | Birth to the 2nd birthday |
+  | BMI | 2nd to the 20th birthday |
+
+- BMI itself is worked out from height and weight from age 2, for adults too.
+- From age 18 the visit form has no percentile fields, but the calculated numbers still show until 20.
 - Percentiles go by birthday, even for a child born early. The doctor may adjust for that, so type in their number.
 - A percentile can jump around the second birthday, because the charts change.
 
 ### Units
 
-Pick **lb, in, °F** or **kg, cm, °C** under **Settings**, **Appearance**. It only changes what you see and type, so each person in a family can pick their own. Until you pick, Trajectory goes by your browser's language and region.
+Pick **lb, in, °F** or **kg, cm, °C** under **Settings**, **Appearance**. It only changes what you see and type, so each person in a family can pick their own. Records are stored in pounds, inches and °F. In metric, type up to 0.1 cm, 0.01 kg or 0.1 °C. Until you pick, Trajectory goes by your browser's language and region.
 
 ## Illnesses
 
-Press **Log an illness** on the Illness page. You can pick more than one illness from the list. For anything that isn't on it, pick **Other** and name it in the notes. Set the dates, highest temperature, symptoms and a severity from 1 to 10. Link it to a sick visit if there was one.
+Press **Log an illness** on the Illness page. You can pick more than one illness from the list. For anything that isn't on it, pick **Other** and name it in the notes. Set the dates, highest temperature, symptoms and a [severity from 1 to 10](./user-guide/visits-and-illnesses.md#severity). Link it to a sick visit if there was one.
 
 Leave **Ended** empty while someone is sick. They show as sick across the app until you press **Mark as recovered**.
 
@@ -70,11 +87,13 @@ Trajectory doesn't know the vaccine schedule and doesn't tell you what is due.
 
 ## Files
 
-Add JPEG, PNG, GIF, WebP or PDF files, up to 10 MB each, to a visit or as a vaccine record. A person's **Documents** tab shows all of theirs in one place.
+Add JPEG, PNG, GIF, WebP or PDF files, up to 10 MB each, to a visit or as a vaccine record. A person's **Documents** tab shows all of theirs in one place. Press a file to open it. Its menu downloads, renames or deletes it.
+
+HEIC, the format many phones use for photos, isn't accepted here. Save the photo as JPEG first. Photos of people can be HEIC, and are converted.
 
 ## Search
 
-Search is in the header. It looks through people, visits and illnesses, including notes, doctors, locations, tags, vaccines and medicines. It doesn't read inside files.
+Search is in the header. On a computer, <kbd>Ctrl</kbd>+<kbd>K</kbd> or <kbd>⌘</kbd>+<kbd>K</kbd> opens it from any page, the arrow keys move through the results and <kbd>Enter</kbd> opens one. It looks through people, visits and illnesses, including notes, doctors, locations, tags, vaccines and medicines. A result has to contain every word you type. It shows the first 12, so add a word if yours isn't there. It doesn't read inside files.
 
 ## Families and roles
 
@@ -86,30 +105,43 @@ Each person belongs to one family. You can create more than one family, and you 
 | Parent | Yes | Yes | Yes | No |
 | Read only | Yes | No | No | No |
 
+The person who creates a family is its owner. There is one owner, and it can't be handed to someone else, so let the person who will run it create it. An owner can't leave. They can only empty the family and delete it. Owners and parents can switch other members between parent and read only.
+
 Access is for the whole family. You can't hide one person from a member. If you need that, put them in a separate family. **Move to** in a person's menu moves them and their records.
 
 Only the owner of a family can delete someone or move them out of it. A move takes access away from everyone who isn't in the other family, so the person's page then shows who moved them, when, and between which families.
 
-An adult's own record is linked to their account. Other owners and parents can add visits and illnesses to it, but only that adult can change the name, birthday and photo or delete it.
+An adult's own record is linked to their account. Other owners and parents can add visits and illnesses to it, but only that adult can change the name, birthday and photo or delete it. It can't be moved, and it follows its owner out of the family if they leave or are removed.
+
+:::note[Adding a partner's own record]
+
+**Add me** and **Add yourself** put the record in the family that the person owns, and make a new one called "My Family" if they own none. So someone who joined with an invite gets their record in a separate family, where the rest of you can't see it. There are two ways to share it:
+
+- They send you an invite link to their own family.
+- Someone uses **Add** in the shared family and enters them like anyone else. Then the record isn't linked to their account, and any owner or parent can edit it.
+
+:::
 
 A family has to be empty before you can delete it.
 
 ## Export
 
-**Settings**, **Your data**, **Export** downloads a ZIP with all attachments and photos, plus two copies of the records. `export.html` is for reading: each person with their visits, illnesses and links to their files. `data.json` has the same records for other programs. It covers the families where you are an owner or parent. Read-only members can't export. Measurements in `data.json` and `export.html` are always in pounds, inches and °F.
+**Settings**, **Your data**, **Export** downloads a ZIP with all attachments and photos, plus two copies of the records. `export.html` is for reading: each person with their visits, illnesses and links to their files. `data.json` has the same records for other programs. The app still calls the export a beta, so check that it has everything before you rely on it. It covers the families where you are an owner or parent. Read-only members can't export. Measurements in `data.json` and `export.html` are always in pounds, inches and °F.
 
 There is no import, so this isn't a backup you can restore from. See [Backup, restore and upgrade](./operations.md) for that.
 
 ## Offline
 
-Trajectory keeps recently loaded records in your browser, so you can still read them without a connection. You can't save changes while offline. This needs HTTPS.
+Trajectory keeps recently loaded records in your browser, so you can still read them without a connection. Records stay for up to 7 days, and photos and files you opened for up to 30. You can't save changes while offline. This needs HTTPS.
 
 ## Administrators
 
-The first user is an administrator and can make others administrators. The **Admin** page has:
+The first user is an administrator and can make others administrators. There is always at least one. The **Admin** page has:
 
-- **Users.** Who has an account and when they last signed in. Set a new password for someone who is locked out here, since there is no "forgot password" email.
+- **Users.** Who has an account and when they last signed in. Press one to make them an administrator or set a new password. There is no "forgot password" email, so this is how someone who is locked out gets back in. A new password signs them out everywhere and ends a lock.
 - **Sign-in.** [Single sign-on](./sso.md) providers, and whether anyone can register or only people with an invite.
-- **Logs.** Recent server messages, with a switch for debug detail.
+- **Logs.** The newest server messages, with a filter and a switch for debug detail. The server keeps the last 2,000 until it restarts.
 
-Being an administrator doesn't let you see other families' records in the app. It does let you reset anyone's password, so give it only to people you trust.
+An administrator can't create an account for someone else, or delete one. Send an [invite link](./user-guide/first-time-setup.md#let-others-in) instead.
+
+Being an administrator doesn't let you see other families' records in the app, only how many there are. It does let you reset anyone's password, so give it only to people you trust.

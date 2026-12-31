@@ -56,7 +56,7 @@ Pick **lb, in, °F** or **kg, cm, °C** under **Settings**, **Appearance**. It o
 
 ## Illnesses
 
-Press **Log an illness** on the Illness page. You can pick more than one illness, and set the dates, highest temperature, symptoms and a severity from 1 to 10. Link it to a sick visit if there was one.
+Press **Log an illness** on the Illness page. You can pick more than one illness from the list. For anything that isn't on it, pick **Other** and name it in the notes. Set the dates, highest temperature, symptoms and a severity from 1 to 10. Link it to a sick visit if there was one.
 
 Leave **Ended** empty while someone is sick. They show as sick across the app until you press **Mark as recovered**.
 
@@ -64,7 +64,7 @@ The calendar shows each sick day of the year. With one person picked, the shade 
 
 ## Vaccines
 
-Tick vaccines on a visit when they are given. The person's **Vaccines** tab lists each vaccine with every date it was given. You can upload scans of vaccine records on the same tab.
+Tick vaccines on a visit when they are given. If one isn't in the list, type it under **Another vaccine**. You can add the dose there too, such as `HPV 2nd dose`. The person's **Vaccines** tab lists each vaccine with every date it was given. You can upload scans of vaccine records on the same tab.
 
 Trajectory doesn't know the vaccine schedule and doesn't tell you what is due.
 
@@ -88,13 +88,15 @@ Each person belongs to one family. You can create more than one family, and you 
 
 Access is for the whole family. You can't hide one person from a member. If you need that, put them in a separate family. **Move to** in a person's menu moves them and their records.
 
+Only the owner of a family can move someone out of it, because everyone who isn't in the other family loses access. The person's page then shows who moved them, when, and between which families. Owners and parents can both delete a person, so only make someone a parent if you trust them with that.
+
 An adult's own record is linked to their account. Other owners and parents can add visits and illnesses to it, but only that adult can change the name, birthday and photo or delete it.
 
 A family has to be empty before you can delete it.
 
 ## Export
 
-**Settings**, **Your data**, **Export** downloads a ZIP with `data.json`, a readable `export.html`, and all attachments and photos. It covers the families where you are an owner or parent. Read-only members can't export. Measurements in `data.json` and `export.html` are always in pounds, inches and °F.
+**Settings**, **Your data**, **Export** downloads a ZIP with all attachments and photos, plus two copies of the records. `export.html` is for reading: each person with their visits, illnesses and links to their files. `data.json` has the same records for other programs. It covers the families where you are an owner or parent. Read-only members can't export. Measurements in `data.json` and `export.html` are always in pounds, inches and °F.
 
 There is no import, so this isn't a backup you can restore from. See [Backup, restore and upgrade](./operations.md) for that.
 

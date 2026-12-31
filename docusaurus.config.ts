@@ -36,13 +36,7 @@ const config: Config = {
           sidebarPath: './sidebars.ts',
           editUrl,
         },
-        blog: {
-          showReadingTime: false,
-          editUrl,
-          onInlineTags: 'throw',
-          onInlineAuthors: 'throw',
-          onUntruncatedBlogPosts: 'ignore',
-        },
+        blog: false,
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -55,6 +49,7 @@ const config: Config = {
       require.resolve('@easyops-cn/docusaurus-search-local'),
       {
         docsRouteBasePath: '/',
+        indexBlog: false,
         hashed: true,
       },
     ],
@@ -73,7 +68,6 @@ const config: Config = {
       },
       items: [
         {type: 'docSidebar', sidebarId: 'docs', position: 'left', label: 'Docs'},
-        {to: '/blog', label: 'Blog', position: 'left'},
         {type: 'search', position: 'right'},
         {
           href: 'https://github.com/dodgerbluee/trajectory',

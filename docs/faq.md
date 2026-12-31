@@ -70,7 +70,9 @@ It isn't a supported way to install, but the [development setup](./development.m
 
 ### How do I delete a user?
 
-There is no button for it. Remove them from the family, and they lose access to its records. They can still sign in, and keep any record of their own. To stop that too, an administrator can set a password they don't know, unless they use single sign-on.
+An administrator opens **Admin**, **Users**, presses the user and chooses **Delete user**. This needs version 0.3.0 or later. It also deletes their own health record and every family nobody else is in, and shows you what goes before you confirm. It can't be undone. If they only shouldn't get in anymore, turn on **Disabled** instead, which keeps everything.
+
+You can delete your own account under **Settings**, **Your data**.
 
 ### How can I help?
 

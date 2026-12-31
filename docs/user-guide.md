@@ -105,7 +105,7 @@ Each person belongs to one family. You can create more than one family, and you 
 | Parent | Yes | Yes | Yes | No |
 | Read only | Yes | No | No | No |
 
-The person who creates a family is its owner. There is one owner, and it can't be handed to someone else, so let the person who will run it create it. An owner can't leave. They can only empty the family and delete it. Owners and parents can switch other members between parent and read only.
+The person who creates a family is its owner. There is one owner, and it can't be handed to someone else, so let the person who will run it create it. An owner can't leave. They can only empty the family and delete it. If an owner's account is deleted, the parent who has been in the family longest becomes the owner. Owners and parents can switch other members between parent and read only.
 
 Access is for the whole family. You can't hide one person from a member. If you need that, put them in a separate family. **Move to** in a person's menu moves them and their records.
 
@@ -137,10 +137,12 @@ Trajectory keeps recently loaded records in your browser, so you can still read 
 
 The first user is an administrator and can make others administrators. There is always at least one. The **Admin** page has:
 
-- **Users.** Who has an account and when they last signed in. Press one to make them an administrator or set a new password. There is no "forgot password" email, so this is how someone who is locked out gets back in. A new password signs them out everywhere and ends a lock.
+- **Users.** Who has an account and when they last signed in. **Add user** makes an account with a password you pick. Press a user to change their name, username or email, make them an administrator, set a new password, or disable or delete them. There is no "forgot password" email, so a new password is how someone who is locked out gets back in. It signs them out everywhere and ends a lock.
 - **Sign-in.** [Single sign-on](./sso.md) providers, and whether anyone can register or only people with an invite.
 - **Logs.** The newest server messages, with a filter and a switch for debug detail. The server keeps the last 2,000 until it restarts.
 
-An administrator can't create an account for someone else, or delete one. Send an [invite link](./user-guide/first-time-setup.md#let-others-in) instead.
+**Disabled** signs someone out, keeps them from signing in, and stops the invites they haven't used. Everything else stays, and you can turn it off again. [Deleting a user](./faq.md#how-do-i-delete-a-user) removes records too.
+
+A user you add starts without a family. To let someone into yours, send an [invite link](./user-guide/first-time-setup.md#let-others-in).
 
 Being an administrator doesn't let you see other families' records in the app, only how many there are. It does let you reset anyone's password, so give it only to people you trust.

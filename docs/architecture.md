@@ -47,7 +47,7 @@ A request carries a JWT in the `Authorization` header. The server works out the 
 
 ## Offline
 
-A service worker keeps the app itself and recent `GET` responses in the browser. Changes need a connection. A new version waits until you accept it, so it can't drop a half-filled form.
+A service worker keeps the app itself and recent `GET` responses in the browser. Changes need a connection. A new version waits until no tab has a window open, so it can't drop a half-filled form.
 
 ## Releases
 

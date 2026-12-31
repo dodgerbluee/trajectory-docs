@@ -16,7 +16,7 @@ title: First-time setup
    Look for `setup code`. It has the form `XXXX-XXXX-XXXX`. If the container was restarted, use the last one in the log.
 3. Enter the code, then pick a username and password. Email is optional.
 
-Passwords need at least 8 characters, with an uppercase letter, a lowercase letter, a number and a symbol.
+Passwords need at least 10 characters. There are no other rules.
 
 This first account is the administrator. The code stops working once the account exists.
 

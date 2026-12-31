@@ -10,7 +10,7 @@ Trajectory is a web app for keeping your family's medical records on your own se
 
 It runs as two containers, the app and a PostgreSQL database. There is no hosted version, no telemetry and no account with anyone else.
 
-![The Trajectory home page](https://raw.githubusercontent.com/dodgerbluee/trajectory/main/docs/images/home.png)
+![The Trajectory home page](https://raw.githubusercontent.com/trajectoryapp/trajectory/main/docs/images/home.png)
 
 ## What it does
 
@@ -43,4 +43,4 @@ Trajectory keeps records. It doesn't give medical advice.
 
 ## Licence
 
-Trajectory is source-available and free for noncommercial use under the [PolyForm Noncommercial License 1.0.0](https://github.com/dodgerbluee/trajectory/blob/main/LICENSE). Running it at home for your family is fine. Selling it, or using it in a business, is not covered.
+Trajectory is source-available and free for noncommercial use under the [PolyForm Noncommercial License 1.0.0](https://github.com/trajectoryapp/trajectory/blob/main/LICENSE). Running it at home for your family is fine. Selling it, or using it in a business, is not covered.

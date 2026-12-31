@@ -6,7 +6,7 @@ title: Security
 
 What Trajectory does to protect your records, and what it leaves to you.
 
-To report a vulnerability, use [GitHub's private form](https://github.com/dodgerbluee/trajectory/security/advisories/new). Please don't open a public issue.
+To report a vulnerability, use [GitHub's private form](https://github.com/trajectoryapp/trajectory/security/advisories/new). Please don't open a public issue.
 
 ## Your part
 

@@ -1,6 +1,6 @@
 # Trajectory docs
 
-The documentation site for [Trajectory](https://github.com/dodgerbluee/trajectory), published at <https://dodgerbluee.github.io/trajectory-docs/>. It is built with [Docusaurus](https://docusaurus.io/).
+The documentation site for [Trajectory](https://github.com/trajectoryapp/trajectory), published at <https://trajectoryapp.github.io/trajectory-docs/>. It is built with [Docusaurus](https://docusaurus.io/).
 
 You need Node.js 20 or newer.
 
@@ -15,4 +15,4 @@ Pages are in `docs/`, and `sidebars.ts` sets their order. Pushing to `main` publ
 
 Write plain sentences, check each claim against the app, and make sure every command can be pasted as it is.
 
-The licence is the same as the app's: [PolyForm Noncommercial 1.0.0](https://github.com/dodgerbluee/trajectory/blob/main/LICENSE).
+The licence is the same as the app's: [PolyForm Noncommercial 1.0.0](https://github.com/trajectoryapp/trajectory/blob/main/LICENSE).

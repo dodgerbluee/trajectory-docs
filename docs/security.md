@@ -1,52 +1,56 @@
 ---
-sidebar_position: 3
-title: Security Overview
-sidebar_label: Overview
+title: Security
 ---
 
 # Security
 
-Trajectory implements multiple security measures to protect your family's health data. This section is split into focused topics to make it easier to find the right guidance.
+What Trajectory does to protect your records, and what it leaves to you.
 
-## What Trajectory Does NOT Do
+To report a vulnerability, use [GitHub's private form](https://github.com/dodgerbluee/trajectory/security/advisories/new). Please don't open a public issue.
 
-For transparency, Trajectory does not currently provide:
+## Your part
 
-- ❌ Encryption at rest (depends on your infrastructure)
-- ❌ Two-factor authentication (planned)
-- ❌ Audit logging (planned)
-- ❌ Automated security scanning
-- ❌ Built-in WAF (Web Application Firewall)
-- ❌ Rate limiting on all endpoints (only auth endpoints)
+- **Use HTTPS** if you open Trajectory from outside your home. It doesn't do TLS or send an HSTS header itself. See [Reverse proxy](./reverse-proxy.md).
+- **Encrypt the disk** if someone could take the server. The database, attachments and photos are stored unencrypted, so anyone who can read the disk can read them. LUKS or ZFS encryption works.
+- **Encrypt backups** that leave your network.
+- **Keep it updated.** Watch the repository for releases on GitHub.
+- **Protect `.env`.** Anyone with `JWT_SECRET` can sign in as anyone. `chmod 600 .env` is a good start.
 
-Consider implementing these at the infrastructure level if needed for your security requirements.
+If only your household uses it, a VPN is safer than putting it on the internet.
 
-## Reporting Vulnerabilities
+## What Trajectory does
 
-If you discover a security vulnerability:
+### Accounts
 
-1. **Do NOT open a public issue**
-2. **Contact maintainers privately** (see [SECURITY.md](https://github.com/dodgerbluee/trajectory/blob/main/docs/SECURITY.md))
-3. **Provide details:**
-	- Description of the vulnerability
-	- Steps to reproduce
-	- Potential impact
-	- Suggested fix (if any)
+- The first account needs a code from the server log, so a stranger who finds a new install can't claim it.
+- After that, registration is closed. People join with an invite link that works once and expires after 7 days, or an administrator opens registration.
+- Passwords are hashed with bcrypt (12 rounds). They need 8 characters with upper case, lower case, a number and a symbol.
+- Five failed attempts on one account from one address block that pair for 15 minutes. So do 50 failed attempts from one address in total. Ten failed sign-ins in a row lock the account for 15 minutes.
+- There is no two-factor sign-in. Use [single sign-on](./sso.md) with a provider that has it.
 
-## Security Checklist
+### Sessions
 
-Use this checklist for production deployments:
+- An access token lasts 15 minutes. A refresh token lasts 7 days, works once, and is stored hashed in the database.
+- Tokens are kept in the browser's local storage and sent in the `Authorization` header. They are never put in a URL.
+- The app doesn't sign people in with cookies, so another site can't make requests as you (CSRF). Requests from other sites (CORS) are not enabled.
+- A content security policy limits which scripts the page can run.
 
-- [ ] Strong, unique `JWT_SECRET` and `JWT_REFRESH_SECRET`
-- [ ] Strong `DB_PASSWORD`
-- [ ] `NODE_ENV=production` set
-- [ ] HTTPS enabled via reverse proxy
-- [ ] HSTS header configured
-- [ ] Security headers configured (X-Frame-Options, etc.)
-- [ ] Firewall configured to only expose necessary ports
-- [ ] Database not exposed externally
-- [ ] Regular automated backups configured
-- [ ] Backup restoration tested
-- [ ] Monitoring and logging in place
-- [ ] Server and Docker kept up to date
-- [ ] Access restricted to authorized users only
+### Access
+
+- Every record belongs to a person, and every person to a family. The server checks family membership and role on each request.
+- Attachments and photos are only sent to signed-in members of that family.
+- Administrators can't open other families' records in the app. They can reset any password, and whoever runs the server can read the database. Treat both as having full access.
+
+### Network and logs
+
+Trajectory has no telemetry. The server only makes outside requests to a single sign-on provider that you set up. "Add to Google Calendar" opens Google in your browser with that visit's title, date and location.
+
+Request logs hold the method, the path and the visitor's IP address, never what was sent. Administrators can read them under **Admin**, **Logs**. They are kept in memory and gone after a restart, except for errors, which also go to the container's log.
+
+## On your devices
+
+Trajectory keeps recently loaded records in the browser for offline reading. Signing out removes them. On a shared computer, always sign out when you are done.
+
+## Laws
+
+Running Trajectory for your own household is record-keeping at home. If you run it for other people, you are responsible for their data under laws such as GDPR. Trajectory has not been assessed for HIPAA or any other standard.

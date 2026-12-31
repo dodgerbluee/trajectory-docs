@@ -110,6 +110,10 @@ If the address changes, update the redirect URL at your [single sign-on](./sso.m
 
 The app updates the database when it starts. It doesn't look for new versions, so watch the repository for releases on GitHub. The version you run is at the bottom of the account menu.
 
+### To 0.3.0 or later
+
+[Back up](#back-up) first. This version changes how passwords and single sign-on links are stored, and older versions can't read the new ones. The only way back is to [restore a backup](#go-back-to-an-older-version).
+
 ### PostgreSQL
 
 Keep the database on `postgres:16-alpine`. `docker compose pull` gets fixes for 16. PostgreSQL 17 or newer won't start on data from 16, so don't change that number, and don't let an update tool change it.

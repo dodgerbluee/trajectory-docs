@@ -6,7 +6,7 @@ title: FAQ
 
 ### Is it free? Is it open source?
 
-It is source-available and free for noncommercial use, under the [PolyForm Noncommercial License](https://github.com/dodgerbluee/trajectory/blob/main/LICENSE). You can read the code, change it and run it at home. The licence doesn't allow commercial use, so it isn't open source by the usual definition.
+It is source-available and free for noncommercial use, under the [PolyForm Noncommercial License](https://github.com/trajectoryapp/trajectory/blob/main/LICENSE). You can read the code, change it and run it at home. The licence doesn't allow commercial use, so it isn't open source by the usual definition.
 
 ### Can I use it for adults?
 
@@ -38,7 +38,7 @@ Yes. Send them an invite link and pick **Parent** or **Read only**. Access cover
 
 ### Is there a phone app?
 
-There is no app store version. Install it from the browser with **Add to Home Screen**. This needs HTTPS.
+There is no app store version. Install it from the browser with **Add to Home Screen**. Without HTTPS it may open as a normal browser tab, and it can't show records offline.
 
 ### What does it need to run?
 
@@ -58,4 +58,4 @@ There is no button for it. Remove them from the family, and they lose access to 
 
 ### How can I help?
 
-Report bugs, or send a pull request. [Contributing](https://github.com/dodgerbluee/trajectory/blob/main/CONTRIBUTING.md) explains how. You can also [buy the author a coffee](https://www.buymeacoffee.com/dodgerbluel).
+Report bugs, or send a pull request. [Contributing](https://github.com/trajectoryapp/trajectory/blob/main/CONTRIBUTING.md) explains how. You can also [buy the author a coffee](https://www.buymeacoffee.com/dodgerbluel).

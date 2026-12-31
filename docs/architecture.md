@@ -5,9 +5,9 @@ title: Architecture
 # Architecture
 
 ```text
-browser ── HTTPS ── reverse proxy ── HTTP ── trajectory ── trajectory-db
-                                                 │
-                                       uploads and avatars on disk
+browser ── (reverse proxy, optional) ── trajectory ── trajectory-db
+                                          │
+                                uploads and avatars on disk
 ```
 
 Production is one app container and one PostgreSQL 16 container. The app container runs a Node.js server that answers `/api` and serves the built web page for everything else.
@@ -51,4 +51,4 @@ A service worker keeps the app itself and recent `GET` responses in the browser.
 
 ## Releases
 
-Merging to `main` publishes a `dev` image to `ghcr.io/dodgerbluee/trajectory`, for testing. Numbered releases are cut by hand. [semantic-release](https://semantic-release.gitbook.io) picks the version from the commit messages.
+Merging to `main` publishes a `dev` image to `ghcr.io/trajectoryapp/trajectory`, for testing. Numbered releases are cut by hand. [semantic-release](https://semantic-release.gitbook.io) picks the version from the commit messages.

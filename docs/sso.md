@@ -22,14 +22,18 @@ Trajectory asks for the `openid`, `profile` and `email` scopes. `openid` is alwa
 
 Sign in as an administrator, open **Admin**, **Sign-in**, and press **Add provider**.
 
+The form follows the order you set things up in, and has a button to copy the redirect URL from step 1, which it calls the callback address.
+
 | Field | Value |
 |---|---|
-| Name on the button | What people see, such as `Home login` |
-| Identifier | A short lowercase name. You can't change it later. |
-| Type | **Authentik** or **Other OpenID Connect** |
+| Callback address | Copy it to your provider |
+| Scopes | Separated by commas. The default suits most providers. |
 | Address | The issuer URL. For Authentik: `https://auth.example.com/application/o/<slug>/` |
 | Client ID and Client secret | From your provider |
+| Name on the button | What people see, such as `Home login` |
+| Your current password | Confirms that it is you |
 | Create accounts | On: anyone your provider lets in gets an account. Off: they need one already. |
+| On | Shows it on the sign-in page |
 
 It works as soon as you save. New accounts start without a family, so send them an invite link too.
 
@@ -66,6 +70,8 @@ With password sign-in on, the first account still needs the [setup code](./user-
 To add single sign-on to your own account, open **Settings**, **Account** and press **Connect**. **Disconnect** is there too, unless single sign-on is your only way in.
 
 If someone's email or username matches an existing account, Trajectory asks for that account's password the first time they use single sign-on, before it links the two. It never links them on its own. After that, either way of signing in works. An account has one single sign-on link at a time, so linking it again replaces the old one. That is also how you reconnect people after you reinstall your provider.
+
+An administrator can disconnect someone else under **Admin**, **Users**: press the person, then **Disconnect**. They are signed out and use their password from then on. They need to have one first. To keep someone out, disable the account instead, because they can connect again.
 
 An account that was made by single sign-on has no password to confirm with. An administrator can set one under **Admin**, **Users**.
 

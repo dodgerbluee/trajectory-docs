@@ -15,4 +15,6 @@ Pages are in `docs/`, and `sidebars.ts` sets their order. Pushing to `main` publ
 
 Write plain sentences, check each claim against the app, and make sure every command can be pasted as it is.
 
-The licence is the same as the app's: [PolyForm Noncommercial 1.0.0](https://github.com/trajectoryapp/trajectory/blob/main/LICENSE).
+## Licence
+
+[PolyForm Noncommercial 1.0.0](LICENSE), the same as the app: free for noncommercial use, and the source is available. See [NOTICE](NOTICE).

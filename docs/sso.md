@@ -35,7 +35,7 @@ The form follows the order you set things up in, and has a button to copy the re
 | Create accounts | On: anyone your provider lets in gets an account. Off: they need one already. |
 | On | Shows it on the sign-in page |
 
-It works as soon as you save. New accounts start without a family, so send them an invite link too.
+It works as soon as you save. You can add as many providers as you like, each with its own name. The sign-in page has one button for each, in the order you added them. New accounts start without a family, so send them an invite link too.
 
 Limit who can use the client at your provider if you leave **Create accounts** on.
 
@@ -57,7 +57,7 @@ OAUTH_ISSUER_URL=https://auth.example.com/application/o/trajectory/
 | `OAUTH_AUTO_REGISTER` | `true` | `false` stops new accounts |
 | `OAUTH_ALLOW_LOCAL_LOGIN` | `true` | `false` turns off username and password sign-in for everyone except administrators. Ignored while there is no provider. |
 
-A provider from the Admin page wins over one from the environment with the same identifier.
+The provider from the environment works next to the ones from the Admin page, and its button comes last. If a provider saved earlier on the Admin page has the same identifier and is on, only that one is used. To move the one from the environment to the Admin page, add it there under another name, let people connect the new one, and then take the variables out. Connections don't move along.
 
 Administrators can always use a password, so that they can fix a provider that stopped working. The sign-in page has **Administrator password** for that. Versions before 0.3.0 turned it off for them too.
 
@@ -67,13 +67,30 @@ With password sign-in on, the first account still needs the [setup code](./user-
 
 ## Existing accounts
 
-To add single sign-on to your own account, open **Settings**, **Account** and press **Connect**. **Disconnect** is there too, unless single sign-on is your only way in.
+To add single sign-on to your own account, open **Settings**, **Account** and press **Connect** beside a provider. You can connect several. The table there shows which ones, since when, and when you last used each. **Disconnect** removes one and leaves the others. It needs a password that you can sign in with, so that you can't lock yourself out.
 
-If someone's email or username matches an existing account, Trajectory asks for that account's password the first time they use single sign-on, before it links the two. It never links them on its own. After that, either way of signing in works. An account has one single sign-on link at a time, so linking it again replaces the old one. That is also how you reconnect people after you reinstall your provider.
+If someone's email or username matches an existing account, Trajectory asks for that account's password the first time they use a provider, before it links the two. It never links them on its own. It waits ten minutes, in that browser only. After that, every way of signing in works. Links to other providers don't matter here, and they stay.
 
-An administrator can disconnect someone else under **Admin**, **Users**: press the person, then **Disconnect**. They are signed out and use their password from then on. They need to have one first. To keep someone out, disable the account instead, because they can connect again.
+An account has one link for each provider. If it is already linked to someone else at that provider, signing in refuses, even with the password. There are two ways on:
+
+- Replace the link: sign in to the account, open **Settings**, **Account**, press **Disconnect** beside the provider and then **Connect**. Both ask for your password.
+- Ask an administrator to disconnect it, then sign in with single sign-on again.
+
+If you reinstall your provider and it gives people new IDs, [remove it](#turn-off-or-remove-a-provider) in Trajectory and add it again. Everyone then links their account once more, with their password. Set a password first for people who have none.
+
+A link belongs to the provider it was made with. Someone with the same user ID at another provider is someone else.
+
+An administrator can disconnect someone else under **Admin**, **Users**: press the person, then **Disconnect** beside the provider. They are signed out and use their password or another provider from then on. They need to have a password first. To keep someone out, disable the account instead, because they can connect again.
 
 An account that was made by single sign-on has no password to confirm with. An administrator can set one under **Admin**, **Users**.
+
+## Turn off or remove a provider
+
+Under **Admin**, **Sign-in**, press **Edit** and turn off **On** to pause a provider. Nobody can sign in with it until you turn it on again, and every link stays.
+
+**Remove** deletes the provider and everyone's link to it. Trajectory first says how many people are connected, and how many of them have no other way to sign in. Set a password for those people before you go on. Accounts, passwords, links to other providers and open sessions stay. If you add the same provider again, everyone has to connect again.
+
+Changing a provider's address also means that everyone connects again.
 
 ## If it doesn't work
 
